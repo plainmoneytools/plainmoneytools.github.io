@@ -50,4 +50,4 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--acc);font-weight:600;
 .tools a:hover .card{border-color:var(--acc)}
 .tools h3{margin:0 0 6px}.tools p{margin:0;color:var(--soft);font-size:15px}
 footer{margin:60px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
-@media (max-width:640px){h1{font-size:28px}.row,.results,.tools{grid-template-columns:1fr}nav a{margin-left:12px}}
+@media (max-width:640px){header.site .wrap{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:10px;gap:4px}nav{width:100%}nav a{margin:0 14px 0 0}h1{font-size:28px}.row,.results,.tools{grid-template-columns:1fr}}
