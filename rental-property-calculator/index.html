@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rental Property Calculator (Free) – Cash Flow, Cap Rate &amp; Cash-on-Cash</title>
+<meta name="description" content="Free rental property calculator. Enter price, loan, rent and expenses to see monthly cash flow, NOI, cap rate, cash-on-cash return and DSCR for a rental deal.">
+<link rel="canonical" href="https://plainmoneytools.github.io/rental-property-calculator/">
+<meta property="og:title" content="Rental Property Calculator">
+<meta property="og:description" content="Does this rental deal cash flow? Find out in a minute.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a good cash-on-cash return for a rental property?","acceptedAnswer":{"@type":"Answer","text":"Many investors look for roughly 8–12%, but it depends on the market, your financing and how much you value appreciation versus monthly income. A low or negative figure means the deal relies on future growth to pay off."}},
+{"@type":"Question","name":"What is the difference between cap rate and cash-on-cash return?","acceptedAnswer":{"@type":"Answer","text":"Cap rate is net operating income divided by the property's value, so it ignores financing. Cash-on-cash return is yearly cash flow after the mortgage divided by the cash you actually invested, so it shows the effect of your loan."}},
+{"@type":"Question","name":"How much should I budget for maintenance and repairs?","acceptedAnswer":{"@type":"Answer","text":"A common starting point is 5–10% of rent for routine maintenance plus another 5–10% set aside for big replacements such as a roof or heating system. Older buildings usually need the higher end."}}
+]}
+</script>
+<style>
+.grp{margin:6px 0 10px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--acc)}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pctwrap{position:relative}.pctwrap:after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+@media (max-width:640px){.row4{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../emergency-fund-calculator/">Emergency fund</a><a href="../rental-property-calculator/">Rental property</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Rental Property Calculator</h1>
+  <p class="lede">Will this rental pay for itself? Enter the deal and see monthly cash flow, cap rate and cash-on-cash return before you make an offer.</p>
+
+  <div class="card">
+    <div class="grp">Purchase &amp; loan</div>
+    <div class="row4">
+      <div class="field"><label for="price">Purchase price</label><div class="money"><input id="price" type="number" min="0" step="1000" value="250000"></div></div>
+      <div class="field"><label for="cc">Closing + repairs</label><div class="money"><input id="cc" type="number" min="0" step="500" value="12500"></div></div>
+      <div class="field"><label for="down">Down payment</label><div class="pctwrap"><input class="pct" id="down" type="number" min="0" max="100" step="1" value="25"></div></div>
+      <div class="field"><label for="rate">Interest rate</label><div class="pctwrap"><input class="pct" id="rate" type="number" min="0" max="30" step="0.125" value="7"></div></div>
+    </div>
+    <div class="row4">
+      <div class="field"><label for="term">Loan term (years)</label><input class="pct" id="term" type="number" min="1" max="40" step="1" value="30"></div>
+    </div>
+
+    <div class="grp">Income (monthly)</div>
+    <div class="row4">
+      <div class="field"><label for="rent">Rent</label><div class="money"><input id="rent" type="number" min="0" step="25" value="2450"></div></div>
+      <div class="field"><label for="oinc">Other income</label><div class="money"><input id="oinc" type="number" min="0" step="10" value="50"></div></div>
+      <div class="field"><label for="vac">Vacancy</label><div class="pctwrap"><input class="pct" id="vac" type="number" min="0" max="100" step="1" value="5"></div></div>
+    </div>
+
+    <div class="grp">Expenses</div>
+    <div class="row4">
+      <div class="field"><label for="mgmt">Management</label><div class="pctwrap"><input class="pct" id="mgmt" type="number" min="0" max="100" step="1" value="8"></div><div class="hint">% of rent</div></div>
+      <div class="field"><label for="maint">Maintenance</label><div class="pctwrap"><input class="pct" id="maint" type="number" min="0" max="100" step="1" value="6"></div><div class="hint">% of rent</div></div>
+      <div class="field"><label for="capex">Capital reserves</label><div class="pctwrap"><input class="pct" id="capex" type="number" min="0" max="100" step="1" value="6"></div><div class="hint">% of rent</div></div>
+      <div class="field"><label for="tax">Property tax / yr</label><div class="money"><input id="tax" type="number" min="0" step="100" value="3200"></div></div>
+      <div class="field"><label for="ins">Insurance / yr</label><div class="money"><input id="ins" type="number" min="0" step="100" value="1500"></div></div>
+      <div class="field"><label for="hoa">HOA / mo</label><div class="money"><input id="hoa" type="number" min="0" step="10" value="0"></div></div>
+      <div class="field"><label for="oexp">Utilities &amp; other / mo</label><div class="money"><input id="oexp" type="number" min="0" step="10" value="120"></div></div>
+    </div>
+
+    <div class="results">
+      <div class="stat"><small>Monthly cash flow</small><b id="cf">–</b><em id="cfy"></em></div>
+      <div class="stat"><small>Cash-on-cash return</small><b id="coc">–</b><em id="cash"></em></div>
+      <div class="stat"><small>Cap rate</small><b id="cap">–</b><em id="dscr"></em></div>
+    </div>
+
+    <table class="cmp">
+      <tr><th>Monthly breakdown</th><th></th></tr>
+      <tr><td>Gross income</td><td id="t_gi"></td></tr>
+      <tr><td>– Vacancy</td><td id="t_vl"></td></tr>
+      <tr><td>– Operating expenses</td><td id="t_ox"></td></tr>
+      <tr><td><b>Net operating income (NOI)</b></td><td id="t_noi" style="font-weight:700"></td></tr>
+      <tr><td>– Mortgage (principal &amp; interest)</td><td id="t_m"></td></tr>
+      <tr><td><b>Cash flow</b></td><td id="t_cf"></td></tr>
+    </table>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+  </div>
+
+  <div class="cta">
+    <div><b>Compare 3 deals and see your 10-year return</b>
+      <p>The Rental Property Analyzer (Excel &amp; Google Sheets) compares up to three properties side by side and projects 30 years of cash flow, equity and IRR for any holding period.</p></div>
+    <a class="btn" data-product="analyzer" href="#">Get the analyzer</a>
+  </div>
+
+  <section class="prose">
+    <h2>How this calculator works</h2>
+    <p>It follows money in the order it actually moves. Start with rent and any other income, subtract an allowance for months the place sits empty, then subtract the costs of running it. What remains is <b>net operating income (NOI)</b>. Pay the mortgage out of NOI and the rest is your <b>cash flow</b>.</p>
+    <ul>
+      <li><b>Cash-on-cash return</b> = yearly cash flow ÷ cash you put in (down payment, closing costs and repairs). It answers: what is my money earning right now?</li>
+      <li><b>Cap rate</b> = yearly NOI ÷ purchase price. It ignores the loan, which makes it handy for comparing properties with each other.</li>
+      <li><b>DSCR</b> (debt service coverage ratio) = NOI ÷ mortgage payment. Below 1.0x the rent does not cover the loan. Many lenders want 1.2x or more.</li>
+    </ul>
+
+    <h2>The expenses people forget</h2>
+    <p>Most rental deals look great until the full list of costs goes in. Vacancy, management (even if you manage it yourself, your time has value), routine maintenance and money set aside for big replacements like a roof or water heater can together take 20–30% of rent before tax and insurance. Leaving them out is the most common reason a "cash-flowing" property loses money in practice.</p>
+
+    <h2>Negative cash flow: always a bad deal?</h2>
+    <p>Not necessarily, but you should know it going in. A property that loses money each month can still build wealth through loan paydown and rising value, as long as you can comfortably cover the shortfall for years. What matters is seeing the full picture: monthly cash flow today and your total return over the time you plan to hold.</p>
+
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>What is a good cash-on-cash return?</h3>
+      <p>Many investors look for roughly 8–12%, but it depends on your market and goals. A low or negative figure means the deal relies on future growth to pay off.</p>
+      <h3>Cap rate vs cash-on-cash return?</h3>
+      <p>Cap rate ignores financing and compares properties on equal terms. Cash-on-cash includes your mortgage and shows what your own cash is earning.</p>
+      <h3>How much should I budget for maintenance?</h3>
+      <p>A common starting point is 5–10% of rent for routine repairs plus 5–10% for big replacements. Older buildings usually need more.</p>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial or investment advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+function pct(n) { return isFinite(n) ? (n * 100).toFixed(1) + "%" : "–"; }
+function calc() {
+  var price = num("price"), cc = num("cc"), down = num("down") / 100, r = num("rate") / 100, term = num("term");
+  var rent = num("rent"), oinc = num("oinc"), vac = num("vac") / 100;
+  var loan = price * (1 - down), cash = price * down + cc, n = term * 12, i = r / 12;
+  var mort = loan <= 0 || n <= 0 ? 0 : (i === 0 ? loan / n : loan * i / (1 - Math.pow(1 + i, -n)));
+  var gi = rent + oinc, vl = gi * vac;
+  var ox = rent * (num("mgmt") + num("maint") + num("capex")) / 100 + (num("tax") + num("ins")) / 12 + num("hoa") + num("oexp");
+  var noi = gi - vl - ox, cf = noi - mort;
+  var $ = function (id) { return document.getElementById(id); };
+  $("cf").textContent = money(cf); $("cf").style.color = cf >= 0 ? "var(--ok)" : "var(--bad)";
+  $("cfy").textContent = money(cf * 12) + " a year";
+  $("coc").textContent = cash > 0 ? pct(cf * 12 / cash) : "–";
+  $("cash").textContent = money(cash) + " cash invested";
+  $("cap").textContent = price > 0 ? pct(noi * 12 / price) : "–";
+  $("dscr").textContent = mort > 0 ? "DSCR " + (noi / mort).toFixed(2) + "x" : "no loan";
+  $("t_gi").textContent = money(gi); $("t_vl").textContent = money(-vl); $("t_ox").textContent = money(-ox);
+  $("t_noi").textContent = money(noi); $("t_m").textContent = money(-mort);
+  $("t_cf").textContent = money(cf); $("t_cf").className = cf >= 0 ? "pos" : "neg";
+  var be = gi > 0 ? (ox + mort) / gi : NaN;
+  $("msg").textContent = gi <= 0 ? "" : cf < 0
+    ? "This deal loses about " + money(-cf) + " a month at these numbers. Rent would need to be about " + money(rent - cf / (1 - vac - (num("mgmt") + num("maint") + num("capex")) / 100)) + " to break even."
+    : "You need about " + pct(be) + " occupancy to cover every cost. The lower that number, the more room you have for surprises.";
+}
+document.querySelectorAll("input").forEach(function (el) { el.addEventListener("input", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>

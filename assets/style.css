@@ -8,7 +8,7 @@ header.site{border-bottom:1px solid var(--line);background:#fff}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{font-weight:700;text-decoration:none;color:var(--ink);font-size:18px}
 .logo span{color:var(--acc)}
-nav a{margin-left:18px;text-decoration:none;color:var(--soft);font-size:14px}
+nav a{margin-left:18px;text-decoration:none;color:var(--soft);font-size:14px;white-space:nowrap;display:inline-block}
 nav a:hover{color:var(--ink)}
 h1{font-size:34px;line-height:1.2;margin:36px 0 10px;letter-spacing:-.5px}
 .lede{color:var(--soft);font-size:18px;margin:0 0 26px}
