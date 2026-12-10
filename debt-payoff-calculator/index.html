@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debt Payoff Calculator (Free) – Snowball vs Avalanche</title>
+<meta name="description" content="Free debt payoff calculator. Enter your debts and an extra monthly payment to compare the debt snowball and debt avalanche methods: debt-free date, total interest and payoff order.">
+<link rel="canonical" href="https://plainmoneytools.github.io/debt-payoff-calculator/">
+<meta property="og:title" content="Debt Payoff Calculator: Snowball vs Avalanche">
+<meta property="og:description" content="See when you'll be debt-free and how much interest each method saves.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the difference between the debt snowball and debt avalanche?","acceptedAnswer":{"@type":"Answer","text":"Both pay the minimum on every debt and put any extra money toward one target debt. The snowball targets the smallest balance first, so you clear whole debts sooner. The avalanche targets the highest interest rate first, which usually costs less interest overall."}},
+{"@type":"Question","name":"Which debt payoff method is better?","acceptedAnswer":{"@type":"Answer","text":"The avalanche is cheaper on paper. The snowball gives quicker wins, which helps some people stay motivated. The best method is the one you will stick with; this calculator shows how big the difference is for your own debts."}},
+{"@type":"Question","name":"What happens to a minimum payment when a debt is paid off?","acceptedAnswer":{"@type":"Answer","text":"In both methods it rolls over: the payment you were making on the cleared debt is added to the payment on the next target debt. That growing payment is what makes the plan speed up over time."}}
+]}
+</script>
+<style>
+.debts{width:100%;border-collapse:collapse;margin-bottom:8px}
+.debts th{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--soft);text-align:left;padding:0 6px 6px;font-weight:600}
+.debts td{padding:4px 6px 4px 0}
+.debts input[type=text]{width:100%;padding:12px;font-size:16px;border:1px solid #cfd3d8;border-radius:8px}
+.debts input[type=number]{font-size:16px}
+.pctwrap{position:relative}.pctwrap:after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.rm{background:none;border:0;color:var(--soft);font-size:22px;cursor:pointer;padding:4px 8px}
+.add{background:#fff;border:1px dashed #cfd3d8;border-radius:8px;padding:10px 14px;font-size:14px;color:var(--acc);font-weight:600;cursor:pointer}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.plan{border-radius:10px;padding:16px;background:#f6f7f8;border:2px solid transparent}
+.plan.best{border-color:var(--ok);background:#f0faf3}
+.plan h3{margin:0 0 8px;font-size:16px}.plan .tag{font-size:11px;font-weight:700;color:var(--ok);text-transform:uppercase;letter-spacing:1px}
+.plan b{display:block;font-size:24px}.plan small{color:var(--soft);font-size:13px;display:block;margin-bottom:8px}
+.order{font-size:13px;color:var(--soft);margin:8px 0 0;padding-left:18px}
+.order li{margin:2px 0}
+@media (max-width:640px){.plans{grid-template-columns:1fr}.debts th:nth-child(1),.debts td:nth-child(1){min-width:90px}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../emergency-fund-calculator/">Emergency fund</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../rental-property-calculator/">Rental property</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Debt Payoff Calculator</h1>
+  <p class="lede">List your debts, add what you can pay on top of the minimums, and compare the snowball and avalanche methods side by side: your debt-free date, total interest and which debt to pay first.</p>
+
+  <div class="card">
+    <div style="overflow-x:auto">
+    <table class="debts" id="debts">
+      <thead><tr><th>Debt</th><th>Balance</th><th>Interest rate</th><th>Minimum / mo</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <button class="add" id="addBtn" type="button">+ Add a debt</button>
+    <div class="field" style="margin-top:18px;max-width:320px">
+      <label for="extra">Extra payment each month</label>
+      <div class="money"><input id="extra" type="number" min="0" step="25" value="200"></div>
+      <div class="hint">On top of all minimum payments.</div>
+    </div>
+
+    <div class="plans">
+      <div class="plan" id="p_av"><h3>Avalanche</h3><small>Highest interest rate first</small><b id="av_date">–</b><small id="av_int"></small><small style="margin:10px 0 0;font-weight:600">Payoff order</small><ol class="order" id="av_ord"></ol></div>
+      <div class="plan" id="p_sn"><h3>Snowball</h3><small>Smallest balance first</small><b id="sn_date">–</b><small id="sn_int"></small><small style="margin:10px 0 0;font-weight:600">Payoff order</small><ol class="order" id="sn_ord"></ol></div>
+      <div class="plan" id="p_min"><h3>Minimums only</h3><small>No extra payment</small><b id="mn_date">–</b><small id="mn_int"></small></div>
+    </div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+  </div>
+
+  <div class="cta">
+    <div><b>Find the extra money for your debt plan</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) tracks every category against your budget, so you can see where an extra $100 or $200 a month can come from.</p></div>
+    <a class="btn" data-product="planner" href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>Snowball vs avalanche, in plain English</h2>
+    <p>Both methods work the same way: pay the minimum on every debt, then throw every extra dollar at one target debt. When the target is gone, its payment rolls over to the next one, so your payment toward debt keeps growing.</p>
+    <ul>
+      <li><b>Avalanche:</b> target the highest interest rate first. Mathematically it costs the least interest.</li>
+      <li><b>Snowball:</b> target the smallest balance first. You close whole accounts sooner, and those quick wins help many people stay on track.</li>
+    </ul>
+    <p>If the two plans finish within a few months and a few hundred dollars of each other, pick the one you find more motivating. If the avalanche saves a lot, it is usually worth the patience.</p>
+
+    <h2>How the calculator works</h2>
+    <p>Each month it adds interest to every balance (yearly rate ÷ 12), pays every minimum, then applies your extra payment and any freed-up minimums to the target debt. It repeats until every balance reaches zero. It assumes rates and minimums stay the same and you take on no new debt. If a minimum payment is smaller than the interest it would never be paid off, and the calculator will tell you.</p>
+
+    <h2>Ways to find extra money for debt</h2>
+    <ul>
+      <li>Run the <a href="../50-30-20-budget-calculator/">50/30/20 calculator</a> and see if your wants are above 30%.</li>
+      <li>Send raises, bonuses and tax refunds straight to the target debt.</li>
+      <li>Keep a small emergency fund so a surprise bill doesn't go back on a card. The <a href="../emergency-fund-calculator/">emergency fund calculator</a> suggests a first milestone.</li>
+    </ul>
+
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>What is the difference between the snowball and the avalanche?</h3>
+      <p>The snowball pays the smallest balance first; the avalanche pays the highest interest rate first. Both pay minimums on everything else.</p>
+      <h3>Which method is better?</h3>
+      <p>The avalanche is cheaper on paper; the snowball gives faster wins. The best one is the method you will stick with.</p>
+      <h3>What happens to a minimum payment once a debt is paid off?</h3>
+      <p>It rolls over to the next target debt, which is why both plans accelerate over time.</p>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+var START = [["Credit card", 6500, 24.9, 165], ["Medical bill", 900, 0, 50], ["Car loan", 9500, 7.5, 260], ["Store card", 1800, 19.9, 55]];
+var MAXROWS = 10;
+function v(x) { return x === undefined || x === null ? "" : x; }
+function rowHtml(d) {
+  return '<td><input type="text" value="' + v(d[0]) + '" placeholder="Name"></td>' +
+    '<td><div class="money"><input type="number" min="0" step="100" value="' + v(d[1]) + '"></div></td>' +
+    '<td><div class="pctwrap"><input class="pct" type="number" min="0" max="100" step="0.1" value="' + v(d[2]) + '"></div></td>' +
+    '<td><div class="money"><input type="number" min="0" step="5" value="' + v(d[3]) + '"></div></td>' +
+    '<td><button class="rm" type="button" title="Remove">×</button></td>';
+}
+function addRow(d) {
+  var tb = document.querySelector("#debts tbody");
+  if (tb.rows.length >= MAXROWS) return;
+  var tr = document.createElement("tr"); tr.innerHTML = rowHtml(d || []); tb.appendChild(tr);
+  tr.querySelectorAll("input").forEach(function (i) { i.addEventListener("input", calc); });
+  tr.querySelector(".rm").addEventListener("click", function () { tr.remove(); calc(); });
+}
+function readDebts() {
+  var out = [];
+  document.querySelectorAll("#debts tbody tr").forEach(function (tr, k) {
+    var v = tr.querySelectorAll("input");
+    var bal = parseFloat(v[1].value), apr = parseFloat(v[2].value), min = parseFloat(v[3].value);
+    if (isFinite(bal) && bal > 0) out.push({ name: v[0].value.trim() || "Debt " + (k + 1), bal: bal, rate: (isFinite(apr) ? apr : 0) / 1200, min: isFinite(min) ? min : 0, apr: isFinite(apr) ? apr : 0 });
+  });
+  return out;
+}
+// Simulate a plan. order: array of indexes (target priority). rollover: freed minimums + extra go to target.
+function simulate(debts, extra, order, rollover) {
+  var b = debts.map(function (d) { return d.bal; }), paidOff = [], interest = 0, m = 0;
+  var budget = debts.reduce(function (s, d) { return s + d.min; }, 0) + extra;
+  while (b.some(function (x) { return x > 0.005; }) && m < 1200) {
+    m++;
+    var pool = rollover ? budget : 0;
+    for (var i = 0; i < b.length; i++) if (b[i] > 0) { var it = b[i] * debts[i].rate; interest += it; b[i] += it; }
+    for (i = 0; i < b.length; i++) if (b[i] > 0) {
+      var p = Math.min(debts[i].min, b[i]); b[i] -= p; if (rollover) pool -= p;
+    }
+    if (rollover) for (var k = 0; k < order.length && pool > 0.005; k++) {
+      var j = order[k]; if (b[j] <= 0) continue; var q = Math.min(pool, b[j]); b[j] -= q; pool -= q;
+    }
+    for (i = 0; i < b.length; i++) if (b[i] <= 0.005 && paidOff.indexOf(i) < 0) { b[i] = 0; paidOff.push(i); paidOff["m" + i] = m; }
+  }
+  return { months: m, interest: interest, done: m < 1200, order: paidOff };
+}
+function when(m) { var d = new Date(); d.setMonth(d.getMonth() + m); return d.toLocaleString("en-US", { month: "short", year: "numeric" }); }
+function dur(m) { var y = Math.floor(m / 12), r = m % 12; return (y ? y + " yr" + (y > 1 ? "s" : "") + " " : "") + (r ? r + " mo" : (y ? "" : "0 mo")); }
+function show(prefix, res, debts) {
+  var $ = function (id) { return document.getElementById(id); };
+  if (!res.done) { $(prefix + "_date").textContent = "Never"; $(prefix + "_int").textContent = "Payments don't cover the interest"; if ($(prefix + "_ord")) $(prefix + "_ord").innerHTML = ""; return; }
+  $(prefix + "_date").textContent = when(res.months);
+  $(prefix + "_int").textContent = dur(res.months) + " · " + money(res.interest) + " interest";
+  var ol = $(prefix + "_ord");
+  if (ol) ol.innerHTML = res.order.map(function (i) { return "<li>" + debts[i].name.replace(/</g, "&lt;") + " – " + when(res.order["m" + i]) + "</li>"; }).join("");
+}
+function calc() {
+  var debts = readDebts(), extra = Math.max(0, num("extra")), msg = document.getElementById("msg");
+  ["p_av", "p_sn"].forEach(function (id) { document.getElementById(id).classList.remove("best"); });
+  if (!debts.length) { ["av", "sn", "mn"].forEach(function (p) { document.getElementById(p + "_date").textContent = "–"; document.getElementById(p + "_int").textContent = ""; }); msg.textContent = "Add at least one debt with a balance."; return; }
+  var idx = debts.map(function (_, i) { return i; });
+  var av = idx.slice().sort(function (a, b) { return debts[b].rate - debts[a].rate || debts[a].bal - debts[b].bal; });
+  var sn = idx.slice().sort(function (a, b) { return debts[a].bal - debts[b].bal || debts[b].rate - debts[a].rate; });
+  var rA = simulate(debts, extra, av, true), rS = simulate(debts, extra, sn, true), rM = simulate(debts, 0, idx, false);
+  show("av", rA, debts); show("sn", rS, debts); show("mn", rM, debts);
+  var stuck = debts.filter(function (d) { return d.min <= d.bal * d.rate; });
+  if (rA.done) document.getElementById(rA.interest <= rS.interest + 0.5 ? "p_av" : "p_sn").classList.add("best");
+  if (!rA.done) { msg.textContent = "Your payments don't cover the monthly interest, so the balance would keep growing. Raise the minimums or the extra payment."; return; }
+  var t = "";
+  if (rM.done) t = "Compared with paying only the minimums, the avalanche saves " + money(rM.interest - rA.interest) + " in interest and gets you debt-free " + dur(rM.months - rA.months) + " sooner. ";
+  else t = "Paying only the minimums would never clear " + stuck.map(function (d) { return d.name; }).join(", ") + ", because the minimum doesn't cover the interest. ";
+  var diff = rS.interest - rA.interest;
+  t += Math.abs(diff) < 1 ? "Snowball and avalanche cost the same here, so pick whichever feels better." :
+       "The avalanche costs " + money(diff) + " less than the snowball" + (rS.months !== rA.months ? " and finishes " + dur(Math.abs(rS.months - rA.months)) + (rA.months < rS.months ? " sooner." : " later.") : ".");
+  msg.textContent = t;
+}
+document.addEventListener("DOMContentLoaded", function () {
+  START.forEach(addRow);
+  document.getElementById("addBtn").addEventListener("click", function () { addRow(); });
+  document.getElementById("extra").addEventListener("input", calc);
+  calc();
+});
+</script>
+</body>
+</html>
