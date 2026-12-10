@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50/30/20 Budget Calculator (Free) – Split Your Income in Seconds</title>
+<meta name="description" content="Free 50/30/20 budget calculator. Enter your monthly take-home pay to see how much to spend on needs, wants and savings, then compare it with what you actually spend.">
+<link rel="canonical" href="https://plainmoneytools.github.io/50-30-20-budget-calculator/">
+<meta property="og:title" content="50/30/20 Budget Calculator">
+<meta property="og:description" content="See how much of your income should go to needs, wants and savings.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Should I use gross or take-home pay for the 50/30/20 rule?","acceptedAnswer":{"@type":"Answer","text":"Use take-home pay: what lands in your account after taxes and payroll deductions. Taxes are not part of any of the three buckets."}},
+{"@type":"Question","name":"Do debt payments count as needs or savings?","acceptedAnswer":{"@type":"Answer","text":"Minimum payments on loans and cards are needs. Anything you pay above the minimum counts toward the 20% savings bucket, because it improves your net worth the same way saving does."}},
+{"@type":"Question","name":"What if my needs are more than 50%?","acceptedAnswer":{"@type":"Answer","text":"That is common in high-cost cities. Use a custom split such as 60/20/20 or 70/20/10, protect the savings share first, and look for the one or two biggest fixed costs you could lower over time."}}
+]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>50/30/20 Budget Calculator</h1>
+  <p class="lede">Enter your monthly take-home pay. See how much should go to needs, wants and savings, then check how your real spending compares.</p>
+
+  <div class="card">
+    <div class="field">
+      <label for="income">Monthly take-home pay</label>
+      <div class="money"><input id="income" type="number" min="0" step="50" value="4000" inputmode="decimal"></div>
+      <div class="hint">After taxes. Include every regular source: salary, side income, benefits.</div>
+    </div>
+
+    <details id="customBox">
+      <summary>Use a different split (e.g. 60/20/20)</summary>
+      <div class="row" style="margin-top:12px">
+        <div class="field"><label for="pn">Needs %</label><input class="pct" id="pn" type="number" min="0" max="100" value="50"></div>
+        <div class="field"><label for="pw">Wants %</label><input class="pct" id="pw" type="number" min="0" max="100" value="30"></div>
+        <div class="field"><label for="ps">Savings %</label><input class="pct" id="ps" type="number" min="0" max="100" value="20"></div>
+      </div>
+      <div class="hint" id="splitWarn"></div>
+    </details>
+
+    <div class="results">
+      <div class="stat"><small>Needs</small><b id="rn">–</b><em id="rnp"></em></div>
+      <div class="stat"><small>Wants</small><b id="rw">–</b><em id="rwp"></em></div>
+      <div class="stat"><small>Savings &amp; debt</small><b id="rs">–</b><em id="rsp"></em></div>
+    </div>
+    <div class="bar"><i id="bn" style="background:var(--needs)"></i><i id="bw" style="background:var(--wants)"></i><i id="bs" style="background:var(--save)"></i></div>
+    <div class="legend"><span style="--c:var(--needs)">Needs</span><span style="--c:var(--wants)">Wants</span><span style="--c:var(--save)">Savings</span></div>
+
+    <details>
+      <summary>Compare with what you actually spend</summary>
+      <div class="row" style="margin-top:12px">
+        <div class="field"><label for="an">Needs now</label><div class="money"><input id="an" type="number" min="0" step="50" placeholder="0"></div></div>
+        <div class="field"><label for="aw">Wants now</label><div class="money"><input id="aw" type="number" min="0" step="50" placeholder="0"></div></div>
+        <div class="field"><label for="as">Saving now</label><div class="money"><input id="as" type="number" min="0" step="50" placeholder="0"></div></div>
+      </div>
+      <table class="cmp" id="cmp" hidden>
+        <tr><th>Bucket</th><th>Target</th><th>Actual</th><th>Difference</th></tr>
+        <tr><td>Needs</td><td id="tn"></td><td id="xn"></td><td id="dn"></td></tr>
+        <tr><td>Wants</td><td id="tw"></td><td id="xw"></td><td id="dw"></td></tr>
+        <tr><td>Savings</td><td id="ts"></td><td id="xs"></td><td id="ds"></td></tr>
+      </table>
+      <p class="hint" id="verdict"></p>
+    </details>
+  </div>
+
+  <div class="cta">
+    <div><b>Turn these numbers into a budget you actually track</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) totals every month and shows budget vs actual by category, automatically.</p></div>
+    <a class="btn" data-product href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>How the 50/30/20 rule works</h2>
+    <p>The rule divides your take-home pay into three buckets. It is popular because it is simple: you only have to watch three numbers instead of twenty categories.</p>
+    <ul>
+      <li><b>50% needs</b> – costs you would still have to pay if you lost your job tomorrow: housing, utilities, groceries, insurance, transport to work, minimum debt payments.</li>
+      <li><b>30% wants</b> – everything that makes life nicer but could be cut: dining out, streaming, hobbies, shopping, holidays.</li>
+      <li><b>20% savings and debt</b> – emergency fund, retirement and other investing, plus any extra payments above the minimum on debt.</li>
+    </ul>
+
+    <h2>Needs or wants? Quick sorting guide</h2>
+    <p>The line is not always obvious. A simple test: if you could switch to a cheaper version without real harm, the difference is a want. A basic phone plan is a need; the premium plan on top is a want. Groceries are a need; the takeaway order is a want.</p>
+
+    <h2>When 50/30/20 does not fit</h2>
+    <p>If rent alone takes half your pay, a strict 50/30/20 can feel impossible. That is fine. Open "Use a different split" above and try 60/20/20 or 70/20/10. The point is to decide on purpose where each dollar goes, and to keep some share for savings every month, even if it starts small.</p>
+
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>Should I use gross or take-home pay?</h3>
+      <p>Take-home pay: what reaches your account after taxes and payroll deductions. Taxes sit outside all three buckets.</p>
+      <h3>Do debt payments count as needs or savings?</h3>
+      <p>Minimum payments are needs. Anything above the minimum counts toward savings, since it raises your net worth the same way saving does.</p>
+      <h3>What if my needs are more than 50%?</h3>
+      <p>Use a custom split, protect the savings share first, and work on lowering your one or two biggest fixed costs over time.</p>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+function pctOf(a, b) { return b > 0 ? Math.round(a / b * 100) + "% of pay" : ""; }
+function calc() {
+  var inc = num("income"), pn = num("pn"), pw = num("pw"), ps = num("ps"), tot = pn + pw + ps;
+  document.getElementById("splitWarn").textContent = tot === 100 ? "" : "Your percentages add up to " + tot + "%. Adjust them to total 100%.";
+  var n = inc * pn / 100, w = inc * pw / 100, s = inc * ps / 100;
+  rn.textContent = money(n); rw.textContent = money(w); rs.textContent = money(s);
+  rnp.textContent = pn + "% · " + money(n * 12) + "/yr"; rwp.textContent = pw + "% · " + money(w * 12) + "/yr"; rsp.textContent = ps + "% · " + money(s * 12) + "/yr";
+  var t = tot || 1; bn.style.width = pn / t * 100 + "%"; bw.style.width = pw / t * 100 + "%"; bs.style.width = ps / t * 100 + "%";
+  var a = [num("an"), num("aw"), num("as")], tg = [n, w, s], any = a[0] + a[1] + a[2] > 0;
+  cmp.hidden = !any; verdict.textContent = "";
+  if (!any) return;
+  [["n", 0, -1], ["w", 1, -1], ["s", 2, 1]].forEach(function (k) {
+    var d = (a[k[1]] - tg[k[1]]) * k[2];       // positive = good
+    document.getElementById("t" + k[0]).textContent = money(tg[k[1]]);
+    document.getElementById("x" + k[0]).textContent = money(a[k[1]]) + (inc > 0 ? " (" + Math.round(a[k[1]] / inc * 100) + "%)" : "");
+    var el = document.getElementById("d" + k[0]);
+    el.textContent = (d >= 0 ? "on track" : (k[2] < 0 ? money(-d) + " over" : money(-d) + " short"));
+    el.className = d >= 0 ? "pos" : "neg";
+  });
+  var left = inc - a[0] - a[1] - a[2];
+  verdict.textContent = left > 0 ? "You have " + money(left) + " a month not yet assigned. Give it a job – moving it to savings closes the gap fastest."
+                    : left < 0 ? "You are spending " + money(-left) + " a month more than you take home." : "Every dollar is assigned.";
+}
+document.querySelectorAll("input").forEach(function (i) { i.addEventListener("input", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>

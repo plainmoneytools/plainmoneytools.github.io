@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savings Rate Calculator (Free) – What % of Your Income Do You Save?</title>
+<meta name="description" content="Free savings rate calculator. Find out what percentage of your income you save, how many months of expenses you build each year, and roughly how long until financial independence.">
+<link rel="canonical" href="https://plainmoneytools.github.io/savings-rate-calculator/">
+<meta property="og:title" content="Savings Rate Calculator">
+<meta property="og:description" content="What percentage of your income do you really save?">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do you calculate your savings rate?","acceptedAnswer":{"@type":"Answer","text":"Savings rate = (take-home pay minus spending) divided by take-home pay. If you bring home $4,000 a month and spend $3,200, you save $800, a savings rate of 20%."}},
+{"@type":"Question","name":"What is a good savings rate?","acceptedAnswer":{"@type":"Answer","text":"Many guides use 15–20% of income as a solid target. Any positive rate is a start; raising it by a few points each year matters more than the starting number."}},
+{"@type":"Question","name":"Should retirement contributions taken from my paycheck count?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you want the full picture. Add pre-tax retirement contributions to both your income and your savings so they are counted."}}
+]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Savings Rate Calculator</h1>
+  <p class="lede">Your savings rate is the single number that best predicts how fast you build wealth. Find yours in ten seconds.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="inc">Monthly take-home pay</label><div class="money"><input id="inc" type="number" min="0" step="50" value="4500" inputmode="decimal"></div></div>
+      <div class="field"><label for="spend">Monthly spending</label><div class="money"><input id="spend" type="number" min="0" step="50" value="3600" inputmode="decimal"></div>
+        <div class="hint">Everything that leaves your account except savings and investments.</div></div>
+    </div>
+    <details>
+      <summary>Include retirement contributions taken from your paycheck</summary>
+      <div class="field" style="margin-top:12px"><label for="pre">Monthly pre-tax retirement contribution</label><div class="money"><input id="pre" type="number" min="0" step="25" placeholder="0"></div>
+        <div class="hint">e.g. 401(k), pension or workplace plan. Added to both income and savings.</div></div>
+    </details>
+
+    <div class="results">
+      <div class="stat"><small>Savings rate</small><b id="rate">–</b><em id="rateNote"></em></div>
+      <div class="stat"><small>Saved per year</small><b id="yr">–</b><em id="moNote"></em></div>
+      <div class="stat"><small>Years to financial independence</small><b id="fi">–</b><em>estimate, see below</em></div>
+    </div>
+    <div class="bar"><i id="bs" style="background:var(--save)"></i><i id="bsp" style="background:#d9dce1"></i></div>
+    <div class="legend"><span style="--c:var(--save)">Saved</span><span style="--c:#d9dce1">Spent</span></div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+  </div>
+
+  <div class="cta">
+    <div><b>Know your rate every month, not just today</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) calculates your savings rate month by month from the transactions you log.</p></div>
+    <a class="btn" data-product href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>What your savings rate tells you</h2>
+    <p>Income alone says little about financial health: plenty of high earners spend everything they make. Your savings rate captures both sides at once, how much comes in and how much you keep, so it is the best single number for tracking progress.</p>
+    <p>A useful way to read it: each year you save a certain number of months of your current lifestyle. At a 10% rate you save about 1.3 months of expenses per year. At 25% it is 4 months. At 50%, a full year of expenses for every year you work.</p>
+
+    <h2>How the years-to-independence estimate works</h2>
+    <p>Financial independence here means having invested savings of 25 times your yearly spending, the level at which withdrawing about 4% a year has historically been considered sustainable. The calculator assumes you start from zero, invest everything you save, and earn a 5% yearly return after inflation. Real returns vary a lot from year to year, so treat the result as a rough guide to how your savings rate changes the timeline, not a forecast.</p>
+
+    <h2>Five ways to raise your savings rate</h2>
+    <ul>
+      <li>Automate a transfer to savings on payday, before you can spend it.</li>
+      <li>Save at least half of every raise or bonus.</li>
+      <li>Review subscriptions once a quarter and cancel what you have not used.</li>
+      <li>Attack your largest fixed cost (usually housing or a car) rather than small daily treats.</li>
+      <li>Track it monthly. What gets measured tends to improve.</li>
+    </ul>
+
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How do you calculate your savings rate?</h3>
+      <p>(Take-home pay − spending) ÷ take-home pay. Bring home $4,000, spend $3,200, save $800: a 20% savings rate.</p>
+      <h3>What is a good savings rate?</h3>
+      <p>Many guides suggest 15–20%. Any positive rate is a start; nudging it up a few points each year matters more than where you begin.</p>
+      <h3>Should retirement contributions from my paycheck count?</h3>
+      <p>Yes, for the full picture. Add them to both income and savings, as the option above does.</p>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+function yearsToFI(rate) {            // start from 0, 5% real return, target 25x spending
+  if (rate <= 0) return Infinity; if (rate >= 1) return 0;
+  var r = 0.05, save = rate, spend = 1 - rate, bal = 0, y = 0;
+  while (bal < 25 * spend && y < 100) { bal = bal * (1 + r) + save; y++; }
+  return y;
+}
+function calc() {
+  var pre = num("pre"), inc = num("inc") + pre, spend = num("spend"), saved = inc - spend;
+  var rate = inc > 0 ? saved / inc : 0;
+  document.getElementById("rate").textContent = inc > 0 ? (rate * 100).toFixed(1) + "%" : "–";
+  rateNote.textContent = saved >= 0 ? money(saved) + " a month" : "spending exceeds income";
+  yr.textContent = money(saved * 12);
+  moNote.textContent = spend > 0 && saved > 0 ? (saved * 12 / spend).toFixed(1) + " months of expenses" : "";
+  var y = yearsToFI(rate); fi.textContent = y === Infinity || y >= 100 ? "–" : y + " yrs";
+  var w = Math.max(0, Math.min(1, rate)); bs.style.width = w * 100 + "%"; bsp.style.width = (1 - w) * 100 + "%";
+  msg.textContent = inc <= 0 ? "" : rate < 0 ? "You are spending more than you earn. Start by finding the gap: list last month's three biggest expenses."
+    : rate < 0.1 ? "A start. Raising this by 5 points would add " + money(inc * 0.05 * 12) + " a year."
+    : rate < 0.2 ? "Solid. Getting to 20% would add " + money(inc * (0.2 - rate) * 12) + " a year to your savings."
+    : "Great. That meets or beats the common 15–20% target. Keep it automatic.";
+}
+document.querySelectorAll("input").forEach(function (i) { i.addEventListener("input", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>
