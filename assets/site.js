@@ -1,7 +1,7 @@
 // ===== Product links: paste the Payhip link once a product is live =====
 // Leave a link empty ("") and its buttons show "Coming soon" instead.
 window.PRODUCT_URL = "https://payhip.com/b/Qpz8r";   // 2027 Personal Budget Planner
-window.ANALYZER_URL = "";                            // Rental Property Analyzer
+window.ANALYZER_URL = "https://payhip.com/b/DzHg0";  // Rental Property Analyzer
 // =======================================================================
 
 function showToolToast(message) {
