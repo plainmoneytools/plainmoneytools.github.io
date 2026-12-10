@@ -1,6 +1,6 @@
 // ===== Set PRODUCT_URL after your product is live on Payhip =====
 // Example: window.PRODUCT_URL = "https://payhip.com/b/abc123";
-window.PRODUCT_URL = "";
+window.PRODUCT_URL = "https://payhip.com/b/Qpz8r";
 // ==============================================================
 
 function showToolToast(message) {
