@@ -1,5 +1,5 @@
 // ===== Edit this one line after the product is live on Payhip =====
-window.PRODUCT_URL = "https://payhip.com/YOUR-PRODUCT-LINK";
+window.PRODUCT_URL = "https://payhip.com/b/Qpz8r";
 // ==================================================================
 
 document.addEventListener("DOMContentLoaded", function () {
