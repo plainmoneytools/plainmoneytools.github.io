@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Card Payoff Calculator (Free) – How Long to Pay Off Your Card?</title>
+<meta name="description" content="Free credit card payoff calculator. See how many months it takes to pay off your card, the total interest, how much to pay to be debt-free by a date, and what minimum payments really cost.">
+<link rel="canonical" href="https://plainmoneytools.github.io/credit-card-payoff-calculator/">
+<meta property="og:title" content="Credit Card Payoff Calculator">
+<meta property="og:description" content="How long will it take to pay off your credit card, and what will it cost?">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How long will it take to pay off my credit card?","acceptedAnswer":{"@type":"Answer","text":"It depends on your balance, your APR and what you pay each month. For example, a $6,500 balance at 24.9% APR takes about 30 months to clear at $300 a month, with roughly $2,200 in interest."}},
+{"@type":"Question","name":"Why does paying only the minimum take so long?","acceptedAnswer":{"@type":"Answer","text":"Minimum payments are usually the month's interest plus about 1% of the balance, so they shrink as the balance falls. Most of each payment goes to interest. Paying only the minimum on $6,500 at 24.9% could take around 19 years and cost about $11,900 in interest."}},
+{"@type":"Question","name":"How much should I pay to be debt-free by a certain date?","acceptedAnswer":{"@type":"Answer","text":"Choose 'Pay it off by a date' and enter the number of months. The calculator shows the fixed monthly payment that clears the balance in that time at your APR."}}
+]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../savings-calculator/">Savings growth</a><a href="../emergency-fund-calculator/">Emergency fund</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../credit-card-payoff-calculator/">Credit card</a><a href="../fire-calculator/">FIRE</a><a href="../rental-property-calculator/">Rental property</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Credit Card Payoff Calculator</h1>
+  <p class="lede">See how long it will take to pay off your credit card, how much interest you will pay, and what paying only the minimum would really cost.</p>
+
+  <div class="card">
+    <div class="row">
+      <div class="field"><label for="bal">Card balance</label><div class="money"><input id="bal" type="number" min="0" step="100" value="6500" inputmode="decimal"></div></div>
+      <div class="field"><label for="apr">APR (%)</label><input id="apr" class="pct" type="number" min="0" max="60" step="0.1" value="24.9" inputmode="decimal">
+        <div class="hint">On your statement, usually 20–30%.</div></div>
+      <div class="field" id="payField"><label for="pay">Monthly payment</label><div class="money"><input id="pay" type="number" min="0" step="25" value="300" inputmode="decimal"></div></div>
+      <div class="field" id="monField" style="display:none"><label for="mon">Pay off in (months)</label><input id="mon" class="pct" type="number" min="1" max="360" step="1" value="24" inputmode="numeric"></div>
+    </div>
+    <div class="field">
+      <label style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:400;margin:0 18px 6px 0"><input type="radio" name="mode" value="pay" checked> I'll pay a fixed amount each month</label>
+      <label style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:400;margin:0 0 6px"><input type="radio" name="mode" value="date"> Pay it off by a date</label>
+    </div>
+
+    <div class="results">
+      <div class="stat"><small id="r1Label">Debt-free in</small><b id="r1">–</b><em id="r1Note"></em></div>
+      <div class="stat"><small>Total interest</small><b id="intr">–</b><em id="intrNote"></em></div>
+      <div class="stat"><small>Minimum payments only</small><b id="minT">–</b><em id="minNote"></em></div>
+    </div>
+    <div class="bar"><i id="bp" style="background:var(--needs)"></i><i id="bi" style="background:var(--bad)"></i></div>
+    <div class="legend"><span style="--c:var(--needs)">Balance you owe</span><span style="--c:var(--bad)">Interest you pay on top</span></div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Year</th><th>Paid this year</th><th>Interest this year</th><th>Balance left</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>Free up more money for your card</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) shows where every dollar goes, so you can find the extra $50 or $100 a month that cuts years off your payoff.</p></div>
+    <a class="btn" data-product="planner" href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>What minimum payments really cost</h2>
+    <p>Card issuers usually set the minimum at the month's interest plus about 1% of the balance, with a floor of around $25–$35. Because it shrinks as your balance falls, most of every payment goes to interest and the balance drops very slowly.</p>
+    <p>Take the default example: $6,500 at 24.9% APR. Paying a fixed $300 a month clears it in 30 months with about $2,200 of interest. Paying only the minimum would take around 19 years and cost close to $11,900 in interest, more than the original balance.</p>
+
+    <h2>How this calculator works</h2>
+    <p>Each month, interest is added at your APR ÷ 12, then your payment is subtracted. It repeats until the balance reaches zero. In "Pay it off by a date" mode it works out the fixed payment that clears the balance in the number of months you choose. The minimum-payment comparison assumes interest plus 1% of the balance each month, with a $35 floor; your card's formula may differ slightly. It assumes no new purchases, fees or rate changes. Card issuers calculate interest daily, so your real numbers may be a little different.</p>
+
+    <h2>Ways to pay off your card faster</h2>
+    <ul>
+      <li>Pay a fixed amount every month instead of the minimum, and keep paying it as the balance falls.</li>
+      <li>Stop adding new purchases to the card while you pay it down.</li>
+      <li>Call your issuer and ask for a lower APR. A few points can save hundreds.</li>
+      <li>Have more than one debt? The <a href="../debt-payoff-calculator/">debt payoff calculator</a> compares the snowball and avalanche methods.</li>
+      <li>Find extra room in your budget with the <a href="../50-30-20-budget-calculator/">50/30/20 calculator</a>.</li>
+    </ul>
+
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How long will it take to pay off my credit card?</h3>
+      <p>It depends on your balance, APR and monthly payment. $6,500 at 24.9% APR takes about 30 months at $300 a month, with roughly $2,200 in interest.</p>
+      <h3>Why does paying only the minimum take so long?</h3>
+      <p>The minimum is mostly interest and shrinks as the balance falls. On $6,500 at 24.9% it could take around 19 years and cost about $11,900 in interest.</p>
+      <h3>How much should I pay to be debt-free by a certain date?</h3>
+      <p>Choose "Pay it off by a date", enter the number of months, and the calculator shows the fixed monthly payment you need.</p>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+var MAX_MONTHS = 1200;
+// Simulate payoff. payFn(balance, interest) returns this month's payment.
+function simulate(bal, r, payFn) {
+  var m = 0, interest = 0, years = [], yPaid = 0, yInt = 0;
+  while (bal > 0.005 && m < MAX_MONTHS) {
+    var i = bal * r, p = payFn(bal, i);
+    if (p <= i && i > 0) return { months: Infinity, interest: Infinity, years: years };
+    bal += i; p = Math.min(p, bal); bal -= p; m++;
+    interest += i; yPaid += p; yInt += i;
+    if (m % 12 === 0 || bal <= 0.005) { years.push({ paid: yPaid, interest: yInt, bal: Math.max(0, bal) }); yPaid = yInt = 0; }
+  }
+  return { months: bal > 0.005 ? Infinity : m, interest: interest, years: years };
+}
+function span(m) {
+  if (m === Infinity) return "Never";
+  var y = Math.floor(m / 12), mo = m % 12;
+  return (y ? y + " yr" + (y > 1 ? "s" : "") : "") + (y && mo ? " " : "") + (mo || !y ? mo + " mo" : "");
+}
+function mode() { return document.querySelector("input[name=mode]:checked").value; }
+function calc() {
+  var bal = Math.max(0, num("bal")), r = Math.max(0, num("apr")) / 1200, byDate = mode() === "date";
+  payField.style.display = byDate ? "none" : ""; monField.style.display = byDate ? "" : "none";
+  var pay;
+  if (byDate) {
+    var n = Math.min(360, Math.max(1, Math.round(num("mon") || 1)));
+    pay = r > 0 ? bal * r / (1 - Math.pow(1 + r, -n)) : bal / n;
+  } else pay = Math.max(0, num("pay"));
+  var res = simulate(bal, r, function () { return pay; });
+  var mn = simulate(bal, r, function (b, i) { return Math.max(35, i + 0.01 * b); });
+
+  if (bal <= 0) { r1.textContent = intr.textContent = minT.textContent = "–"; msg.textContent = "Enter your card balance."; document.querySelector("#tbl tbody").innerHTML = ""; return; }
+  r1Label.textContent = byDate ? "Pay each month" : "Debt-free in";
+  r1.textContent = byDate ? money(Math.ceil(pay)) : span(res.months);
+  r1Note.textContent = byDate ? "for " + res.months + " months" : (res.months === Infinity ? "payment too small" : res.months + " payments");
+  intr.textContent = res.interest === Infinity ? "–" : money(res.interest);
+  intrNote.textContent = res.interest === Infinity ? "" : "total paid " + money(bal + res.interest);
+  minT.textContent = span(mn.months);
+  minNote.textContent = mn.interest === Infinity ? "" : money(mn.interest) + " in interest";
+  var tot = res.interest === Infinity ? bal : bal + res.interest;
+  bp.style.width = bal / tot * 100 + "%"; bi.style.width = (1 - bal / tot) * 100 + "%";
+
+  if (res.months === Infinity) {
+    msg.textContent = "At " + money(pay) + " a month the interest (" + money(bal * r) + " in the first month) eats the whole payment, so the balance never goes down. Pay at least " + money(Math.ceil(bal * r) + 1) + " to start making progress.";
+  } else if (mn.interest !== Infinity && mn.interest > res.interest) {
+    msg.textContent = "Compared with minimum payments, this plan saves you " + money(mn.interest - res.interest) + " in interest and gets you debt-free " + span(mn.months - res.months) + " sooner.";
+  } else msg.textContent = "";
+
+  var html = "";
+  res.years.forEach(function (y, k) { html += "<tr><td>" + (k + 1) + "</td><td>" + money(y.paid) + "</td><td>" + money(y.interest) + "</td><td>" + money(y.bal) + "</td></tr>"; });
+  document.querySelector("#tbl tbody").innerHTML = res.months === Infinity ? "" : html;
+}
+document.querySelectorAll("input").forEach(function (i) { i.addEventListener("input", calc); i.addEventListener("change", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>
