@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIRE Calculator (Free) – When Can You Retire Early?</title>
+<meta name="description" content="Free FIRE calculator. Find your financial independence number and how many years until work becomes optional, based on your spending, savings and expected return.">
+<link rel="canonical" href="https://plainmoneytools.github.io/fire-calculator/">
+<meta property="og:title" content="FIRE Calculator">
+<meta property="og:description" content="Your financial independence number and the year you could reach it.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a FIRE number?","acceptedAnswer":{"@type":"Answer","text":"Your FIRE number is the invested amount at which you could cover your yearly spending from your portfolio. With the common 4% withdrawal rate it is 25 times your yearly spending: $40,000 a year of spending means a FIRE number of $1,000,000."}},
+{"@type":"Question","name":"Is the 4% rule safe?","acceptedAnswer":{"@type":"Answer","text":"The 4% rule comes from studies of historical US stock and bond returns over 30-year retirements. Early retirees with longer horizons often use 3.5% or lower to leave more margin. It is a rule of thumb, not a guarantee."}},
+{"@type":"Question","name":"Why use a return after inflation?","acceptedAnswer":{"@type":"Answer","text":"Using a real (after-inflation) return keeps every number in today's dollars, so your FIRE number and your spending stay comparable over time. Many people use 4–6% for a stock-heavy portfolio."}}
+]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../savings-calculator/">Savings growth</a><a href="../emergency-fund-calculator/">Emergency fund</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../fire-calculator/">FIRE</a><a href="../rental-property-calculator/">Rental property</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>FIRE Calculator</h1>
+  <p class="lede">Financial Independence, Retire Early. Find the amount you need invested so work becomes optional, and how many years it takes to get there.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="spend">Yearly spending</label><div class="money"><input id="spend" type="number" min="0" step="1000" value="40000" inputmode="decimal"></div>
+        <div class="hint">What you expect to spend each year once work is optional.</div></div>
+      <div class="field"><label for="save">Yearly savings</label><div class="money"><input id="save" type="number" min="0" step="1000" value="20000" inputmode="decimal"></div>
+        <div class="hint">Everything you invest per year, including workplace retirement plans.</div></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="cur">Already invested</label><div class="money"><input id="cur" type="number" min="0" step="1000" value="25000" inputmode="decimal"></div></div>
+      <div class="field"><label for="ret">Return after inflation (%)</label><input id="ret" class="pct" type="number" min="0" max="15" step="0.5" value="5" inputmode="decimal"></div>
+      <div class="field"><label for="swr">Withdrawal rate (%)</label><input id="swr" class="pct" type="number" min="1" max="10" step="0.25" value="4" inputmode="decimal"></div>
+    </div>
+    <div class="field" style="max-width:260px"><label for="age">Your age now (optional)</label><input id="age" class="pct" type="number" min="15" max="90" step="1" placeholder="e.g. 30" inputmode="numeric"></div>
+
+    <div class="results">
+      <div class="stat"><small>Your FIRE number</small><b id="target">–</b><em id="targetNote"></em></div>
+      <div class="stat"><small>Years to FIRE</small><b id="yrs">–</b><em id="yrsNote"></em></div>
+      <div class="stat"><small>Progress today</small><b id="prog">–</b><em id="progNote"></em></div>
+    </div>
+    <div class="bar"><i id="bp" style="background:var(--save)"></i></div>
+    <div class="legend"><span style="--c:var(--save)">Invested so far vs. FIRE number</span></div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Year</th><th id="ageHead">Age</th><th>Added</th><th>Growth</th><th>Invested</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>FIRE starts with knowing your spending</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) tracks your spending and savings rate every month, the two numbers that decide your FIRE date.</p></div>
+    <a class="btn" data-product href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>How your FIRE number is calculated</h2>
+    <p>Your FIRE number is your yearly spending divided by your withdrawal rate. At the common 4% rate that is 25 times your spending: spend $40,000 a year and you need about $1,000,000 invested. A lower withdrawal rate such as 3.5% is more cautious and raises the target to about 28.6 times spending.</p>
+
+    <h2>How the years to FIRE are estimated</h2>
+    <p>The calculator starts from what you have already invested, adds your yearly savings at the end of each year, and grows the total by the return you entered. Everything is in today's dollars because the return is after inflation. It counts the years until your investments reach your FIRE number. Markets do not move in a straight line, so treat the result as a planning estimate, not a promise.</p>
+
+    <h2>What moves your FIRE date the most</h2>
+    <ul>
+      <li><b>Spending.</b> Every $1,000 you cut from yearly spending lowers your FIRE number by $25,000 (at 4%) and frees $1,000 more to save.</li>
+      <li><b>Savings rate.</b> The share of income you save matters more than the size of your income. Use the <a href="../savings-rate-calculator/">savings rate calculator</a> to find yours.</li>
+      <li><b>Starting early.</b> Money invested in your twenties has decades to compound. See how it adds up with the <a href="../savings-calculator/">savings calculator</a>.</li>
+      <li><b>Debt.</b> High-interest debt works against you. The <a href="../debt-payoff-calculator/">debt payoff calculator</a> shows the fastest way out.</li>
+    </ul>
+
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>What is a FIRE number?</h3>
+      <p>The invested amount that could cover your yearly spending. At a 4% withdrawal rate it is 25 times your spending: $40,000 a year means about $1,000,000.</p>
+      <h3>Is the 4% rule safe?</h3>
+      <p>It comes from studies of historical US stock and bond returns over 30-year retirements. Early retirees with longer horizons often use 3.5% or lower for extra margin. It is a rule of thumb, not a guarantee.</p>
+      <h3>Why use a return after inflation?</h3>
+      <p>It keeps every number in today's dollars, so your FIRE number and your spending stay comparable. Many people use 4–6% for a stock-heavy portfolio.</p>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+// Year-end contributions, constant real return, stop when balance >= target (max 80 years).
+function project(cur, save, r, target) {
+  var bal = cur, rows = [], y = 0;
+  while (bal < target && y < 80) {
+    var growth = bal * r; bal = bal + growth + save; y++;
+    rows.push({ y: y, added: save, growth: growth, bal: bal });
+  }
+  return { years: bal >= target ? y : Infinity, rows: rows };
+}
+function calc() {
+  var spend = Math.max(0, num("spend")), save = Math.max(0, num("save")), cur = Math.max(0, num("cur"));
+  var r = Math.max(0, num("ret")) / 100, swr = num("swr") / 100, age = num("age");
+  if (spend <= 0 || swr <= 0) {
+    target.textContent = yrs.textContent = prog.textContent = "–"; msg.textContent = "Enter your yearly spending and a withdrawal rate.";
+    document.querySelector("#tbl tbody").innerHTML = ""; bp.style.width = "0"; return;
+  }
+  var goal = spend / swr, p = project(cur, save, r, goal);
+  target.textContent = money(goal);
+  targetNote.textContent = (1 / swr).toFixed(1).replace(/\.0$/, "") + "× your yearly spending";
+  var pct = Math.min(1, cur / goal);
+  prog.textContent = Math.round(pct * 100) + "%"; progNote.textContent = money(Math.max(0, goal - cur)) + " to go";
+  bp.style.width = pct * 100 + "%";
+  if (cur >= goal) { yrs.textContent = "0"; yrsNote.textContent = "you're already there"; }
+  else if (p.years === Infinity) { yrs.textContent = "80+"; yrsNote.textContent = "add savings or return"; }
+  else { yrs.textContent = p.years; yrsNote.textContent = age > 0 ? "around age " + Math.round(age + p.years) : "years from now"; }
+  var sr = spend + save > 0 ? save / (spend + save) : 0;
+  msg.textContent = cur >= goal ? "Your investments already cover your spending at this withdrawal rate."
+    : p.years === Infinity ? "At these numbers you would not reach your FIRE number within 80 years. Try raising savings or lowering spending."
+    : "You save about " + Math.round(sr * 100) + "% of what you earn (savings ÷ savings + spending). Saving " + money(5000) + " more a year would get you there in " +
+      (function () { var q = project(cur, save + 5000, r, goal).years; return q === Infinity ? "80+" : q; })() + " years instead of " + p.years + ".";
+  ageHead.style.display = age > 0 ? "" : "none";
+  var html = "";
+  p.rows.forEach(function (row) {
+    html += "<tr><td>" + row.y + "</td><td" + (age > 0 ? "" : " style=\"display:none\"") + ">" + Math.round(age + row.y) + "</td><td>" + money(row.added) + "</td><td>" + money(row.growth) + "</td><td>" + money(row.bal) + "</td></tr>";
+  });
+  document.querySelector("#tbl tbody").innerHTML = html;
+}
+document.querySelectorAll("input").forEach(function (i) { i.addEventListener("input", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>

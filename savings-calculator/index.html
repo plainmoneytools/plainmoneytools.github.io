@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savings Calculator (Free) – How Much Will My Savings Grow?</title>
+<meta name="description" content="Free savings calculator. See how much your savings will grow with monthly deposits and compound interest, year by year, and how much to save each month to reach a goal.">
+<link rel="canonical" href="https://plainmoneytools.github.io/savings-calculator/">
+<meta property="og:title" content="Savings Calculator">
+<meta property="og:description" content="How much will your savings grow with monthly deposits and interest?">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is savings growth calculated?","acceptedAnswer":{"@type":"Answer","text":"Each month your balance earns interest and then your monthly deposit is added. The calculator converts the yearly rate (APY) into an equivalent monthly rate so that a full year of growth matches the APY."}},
+{"@type":"Question","name":"What interest rate should I use?","acceptedAnswer":{"@type":"Answer","text":"For a savings account, use the APY your bank currently pays. For long-term investing, many people use a conservative 4–6% a year after inflation. Rates change, so the result is an estimate."}},
+{"@type":"Question","name":"How much do I need to save each month to reach a goal?","acceptedAnswer":{"@type":"Answer","text":"Open the 'Save toward a goal' option, enter your target, and the calculator works out the monthly deposit needed in the number of years you chose, after counting what you already have and the interest it earns."}}
+]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../savings-calculator/">Savings growth</a><a href="../emergency-fund-calculator/">Emergency fund</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../fire-calculator/">FIRE</a><a href="../rental-property-calculator/">Rental property</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Savings Calculator</h1>
+  <p class="lede">See how much your savings will grow with a monthly deposit and compound interest, and how much of the total is interest you did not have to earn.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="start">Starting balance</label><div class="money"><input id="start" type="number" min="0" step="100" value="2000" inputmode="decimal"></div></div>
+      <div class="field"><label for="dep">Monthly deposit</label><div class="money"><input id="dep" type="number" min="0" step="25" value="300" inputmode="decimal"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="apy">Interest rate (% per year, APY)</label><input id="apy" class="pct" type="number" min="0" max="30" step="0.1" value="4" inputmode="decimal">
+        <div class="hint">Your savings account APY, or an expected yearly return.</div></div>
+      <div class="field"><label for="yrs">Years</label><input id="yrs" class="pct" type="number" min="1" max="50" step="1" value="10" inputmode="numeric"></div>
+    </div>
+    <details id="goalBox">
+      <summary>Save toward a goal</summary>
+      <div class="field" style="margin-top:12px"><label for="goal">Target amount</label><div class="money"><input id="goal" type="number" min="0" step="500" placeholder="e.g. 25000" inputmode="decimal"></div>
+        <div class="hint">We'll show the monthly deposit needed to reach it in the years above.</div></div>
+      <p class="hint" id="goalMsg"></p>
+    </details>
+
+    <div class="results">
+      <div class="stat"><small>Balance after <span id="yLabel">10</span> yrs</small><b id="fin">–</b><em id="finNote"></em></div>
+      <div class="stat"><small>Total you deposit</small><b id="contrib">–</b><em>starting balance + deposits</em></div>
+      <div class="stat"><small>Interest earned</small><b id="intr">–</b><em id="intrNote"></em></div>
+    </div>
+    <div class="bar"><i id="bc" style="background:var(--needs)"></i><i id="bi" style="background:var(--save)"></i></div>
+    <div class="legend"><span style="--c:var(--needs)">Your money</span><span style="--c:var(--save)">Interest</span></div>
+
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Year</th><th>Deposited this year</th><th>Interest this year</th><th>Balance</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>Find more money to save each month</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) shows where your money goes, category by category, so you can decide what to redirect into savings.</p></div>
+    <a class="btn" data-product href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>How compound interest grows your savings</h2>
+    <p>Compound interest means you earn interest on your past interest, not just on what you deposit. In the early years almost all of your balance is money you put in. Over time the interest share grows, because each year's interest is calculated on a bigger balance. That is why starting early, even with a small monthly amount, matters more than waiting until you can save a lot.</p>
+    <p>With the default numbers above ($2,000 to start, $300 a month, 4% a year for 10 years) you deposit $38,000 and end with about $47,000. Nearly $9,000 of that is interest.</p>
+
+    <h2>How this calculator works</h2>
+    <p>Each month, the balance first earns interest and then your deposit is added at the end of the month. The yearly rate is treated as an APY (annual percentage yield) and converted into the equivalent monthly rate, so twelve months of growth equal the rate you entered. The result ignores taxes, fees and inflation, and assumes the rate stays the same, so treat it as an estimate rather than a promise.</p>
+
+    <h2>Ways to make your savings grow faster</h2>
+    <ul>
+      <li>Automate the monthly deposit on payday so it happens before you can spend it.</li>
+      <li>Compare rates: a high-yield savings account can pay several times more than a standard one.</li>
+      <li>Increase the deposit each time your income goes up, even by $25.</li>
+      <li>Keep your emergency fund separate from long-term savings, so you are not tempted to dip into either.</li>
+    </ul>
+
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How is savings growth calculated?</h3>
+      <p>Each month the balance earns interest, then your deposit is added. The yearly rate (APY) is converted into an equivalent monthly rate so a full year of growth matches it.</p>
+      <h3>What interest rate should I use?</h3>
+      <p>For a savings account, the APY your bank pays today. For long-term investing, many people use a conservative 4–6% a year after inflation. Rates change, so the result is an estimate.</p>
+      <h3>How much do I need to save each month to reach a goal?</h3>
+      <p>Open "Save toward a goal", enter your target, and the calculator shows the monthly deposit needed over the years you chose, after counting what you already have and the interest it earns.</p>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+function monthlyRate(apy) { return Math.pow(1 + apy / 100, 1 / 12) - 1; }
+// Future value after n months: interest first, deposit at month end.
+function grow(start, dep, r, n) {
+  var bal = start;
+  for (var m = 0; m < n; m++) bal = bal * (1 + r) + dep;
+  return bal;
+}
+function calc() {
+  var start = Math.max(0, num("start")), dep = Math.max(0, num("dep")), apy = Math.max(0, num("apy"));
+  var yrs = Math.min(50, Math.max(1, Math.round(num("yrs") || 1)));
+  var r = monthlyRate(apy), bal = start, rows = "", contributed = start;
+  for (var y = 1; y <= yrs; y++) {
+    var before = bal;
+    for (var m = 0; m < 12; m++) bal = bal * (1 + r) + dep;
+    contributed += dep * 12;
+    var interestYr = bal - before - dep * 12;
+    rows += "<tr><td>" + y + "</td><td>" + money(dep * 12) + "</td><td>" + money(interestYr) + "</td><td>" + money(bal) + "</td></tr>";
+  }
+  var interest = bal - contributed;
+  yLabel.textContent = yrs;
+  fin.textContent = money(bal);
+  finNote.textContent = apy + "% a year, deposits monthly";
+  contrib.textContent = money(contributed);
+  intr.textContent = money(interest);
+  intrNote.textContent = bal > 0 ? Math.round(interest / bal * 100) + "% of your final balance" : "";
+  var w = bal > 0 ? contributed / bal : 1;
+  bc.style.width = w * 100 + "%"; bi.style.width = (1 - w) * 100 + "%";
+  document.querySelector("#tbl tbody").innerHTML = rows;
+
+  var goal = num("goal"), n = yrs * 12;
+  if (goal > 0) {
+    var fromStart = grow(start, 0, r, n);
+    var perDollar = r > 0 ? (Math.pow(1 + r, n) - 1) / r : n;   // FV of $1 deposited monthly
+    var need = (goal - fromStart) / perDollar;
+    goalMsg.textContent = need <= 0
+      ? "Your starting balance alone should reach " + money(goal) + " in " + yrs + " years at this rate. No monthly deposit needed."
+      : "To reach " + money(goal) + " in " + yrs + " years, deposit about " + money(Math.ceil(need)) + " a month" +
+        (need > dep ? " (" + money(Math.ceil(need - dep)) + " more than now)." : ". Your current deposit already gets you there.");
+  } else goalMsg.textContent = "";
+}
+document.querySelectorAll("input").forEach(function (i) { i.addEventListener("input", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>
