@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mortgage Calculator – Monthly Payment with Taxes, Insurance &amp; PMI</title>
+<meta name="description" content="Free mortgage calculator. See your full monthly payment with property tax, insurance, HOA and PMI, total interest, a year-by-year amortization schedule, and how much extra payments save.">
+<link rel="canonical" href="https://plainmoneytools.github.io/mortgage-calculator/">
+<meta property="og:title" content="Mortgage Calculator – Monthly Payment, PMI &amp; Amortization">
+<meta property="og:description" content="Your real monthly house payment, total interest and what extra payments save.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is a mortgage payment calculated?","acceptedAnswer":{"@type":"Answer","text":"Principal and interest use the standard formula M = P × r(1+r)^n ÷ ((1+r)^n − 1), where P is the loan amount, r is the yearly rate divided by 12 and n is the number of monthly payments. Property tax, home insurance, HOA dues and PMI are then added on top to get the full monthly payment."}},
+{"@type":"Question","name":"When do I pay PMI?","acceptedAnswer":{"@type":"Answer","text":"On a conventional loan, lenders usually charge private mortgage insurance (PMI) when the down payment is under 20%. It is removed automatically once the balance reaches 78% of the home's original value, and you can usually ask to drop it at 80%."}},
+{"@type":"Question","name":"How much do extra mortgage payments save?","acceptedAnswer":{"@type":"Answer","text":"Every extra dollar goes straight to principal, so you pay interest on a smaller balance for the rest of the loan. On a $320,000 loan at 6.5% for 30 years, paying $200 a month extra saves about $105,000 in interest and pays the loan off about 6.5 years early."}}
+]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../savings-calculator/">Savings growth</a><a href="../emergency-fund-calculator/">Emergency fund</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../credit-card-payoff-calculator/">Credit card</a><a href="../mortgage-calculator/">Mortgage</a><a href="../fire-calculator/">FIRE</a><a href="../rental-property-calculator/">Rental property</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Mortgage Calculator</h1>
+  <p class="lede">Your real monthly house payment, not just principal and interest: property tax, insurance, HOA and PMI included. See the total interest, a year-by-year schedule, and what paying a little extra saves.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="price">Home price</label><div class="money"><input id="price" type="number" min="0" step="5000" value="400000" inputmode="decimal"></div></div>
+      <div class="field"><label for="down">Down payment (%)</label><input id="down" class="pct" type="number" min="0" max="100" step="1" value="20" inputmode="decimal">
+        <div class="hint" id="downNote"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="rate">Interest rate (% per year)</label><input id="rate" class="pct" type="number" min="0" max="25" step="0.125" value="6.5" inputmode="decimal">
+        <div class="hint">Use the rate from your lender quote.</div></div>
+      <div class="field"><label for="term">Loan term (years)</label><input id="term" class="pct" type="number" min="1" max="40" step="1" value="30" inputmode="numeric">
+        <div class="hint">Usually 30 or 15.</div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="tax">Property tax (% of price per year)</label><input id="tax" class="pct" type="number" min="0" max="10" step="0.05" value="1.1" inputmode="decimal">
+        <div class="hint">Around 0.3% to 2.5% depending on the state or county.</div></div>
+      <div class="field"><label for="ins">Home insurance (per year)</label><div class="money"><input id="ins" type="number" min="0" step="100" value="1800" inputmode="decimal"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="hoa">HOA dues (per month)</label><div class="money"><input id="hoa" type="number" min="0" step="10" value="0" inputmode="decimal"></div></div>
+      <div class="field"><label for="pmi">PMI (% of loan per year)</label><input id="pmi" class="pct" type="number" min="0" max="3" step="0.05" value="0.6" inputmode="decimal">
+        <div class="hint">Only charged while your down payment or equity is under 20%.</div></div>
+    </div>
+    <details id="extraBox">
+      <summary>Add an extra monthly payment</summary>
+      <div class="field" style="margin-top:12px"><label for="extra">Extra toward principal each month</label><div class="money"><input id="extra" type="number" min="0" step="50" placeholder="e.g. 200" inputmode="decimal"></div></div>
+      <p class="hint" id="extraMsg"></p>
+    </details>
+
+    <div class="results">
+      <div class="stat"><small>Monthly payment</small><b id="total">–</b><em id="totalNote"></em></div>
+      <div class="stat"><small>Principal &amp; interest</small><b id="pi">–</b><em id="loanNote"></em></div>
+      <div class="stat"><small>Total interest</small><b id="intr">–</b><em id="payoffNote"></em></div>
+    </div>
+    <div class="bar"><i id="bP" style="background:var(--needs)"></i><i id="bT" style="background:var(--wants)"></i><i id="bI" style="background:#9aa3ae"></i><i id="bO" style="background:var(--save)"></i></div>
+    <div class="legend"><span style="--c:var(--needs)">Principal &amp; interest</span><span style="--c:var(--wants)">Property tax</span><span style="--c:#9aa3ae">Insurance</span><span style="--c:var(--save)">PMI + HOA</span></div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>Make the payment fit your budget</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) shows what is left each month after housing, so you can see whether a new payment really works before you sign.</p></div>
+    <a class="btn" data-product href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>What goes into a mortgage payment</h2>
+    <p>Lenders often quote only principal and interest. What actually leaves your account each month is usually larger, sometimes called PITI:</p>
+    <ul>
+      <li><b>Principal and interest:</b> repays the loan. Fixed for the life of a fixed-rate mortgage.</li>
+      <li><b>Property tax:</b> set by your county, often collected monthly by the lender into an escrow account.</li>
+      <li><b>Home insurance:</b> also usually paid through escrow.</li>
+      <li><b>PMI:</b> private mortgage insurance, added on most conventional loans with less than 20% down.</li>
+      <li><b>HOA dues:</b> paid separately to the homeowners association, but still part of your housing cost.</li>
+    </ul>
+    <p>With the default numbers above ($400,000 home, 20% down, 6.5% for 30 years, 1.1% property tax, $1,800 insurance), principal and interest are $2,023 a month, but the full payment is about $2,539.</p>
+
+    <h2>How the monthly payment is calculated</h2>
+    <p><b>M = P × r(1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)</b></p>
+    <p>P is the loan amount, r is the yearly interest rate divided by 12, and n is the number of monthly payments. For a $320,000 loan at 6.5% over 30 years: r = 0.065 ÷ 12 ≈ 0.005417 and n = 360, which gives M ≈ $2,022.62. Early payments are mostly interest; the principal share grows every month, which the schedule above shows year by year.</p>
+
+    <h2>15-year vs 30-year mortgage</h2>
+    <p>Same $320,000 loan at 6.5%. In practice 15-year loans usually come with a lower rate, which makes the gap in interest even bigger.</p>
+    <table class="cmp">
+      <tr><th>Term</th><th>Principal &amp; interest per month</th><th>Total interest</th></tr>
+      <tr><td>30 years</td><td>$2,023</td><td>$408,142</td></tr>
+      <tr><td>20 years</td><td>$2,386</td><td>$252,600</td></tr>
+      <tr><td>15 years</td><td>$2,788</td><td>$181,758</td></tr>
+    </table>
+    <p>A 30-year loan keeps the required payment low and flexible. If you want to pay it off faster, you can take the 30-year loan and add extra payments when you can afford them; check that your loan has no prepayment penalty.</p>
+
+    <h2>How PMI works</h2>
+    <p>With less than 20% down on a conventional loan, lenders usually add PMI, often somewhere around 0.3% to 1.5% of the loan per year depending on your credit score and down payment. It is not permanent: it ends automatically when your balance reaches 78% of the home's original value, and you can usually request removal at 80%. The calculator drops PMI at the 78% point and tells you when that happens. FHA loans use a different mortgage insurance with its own rules.</p>
+
+    <h2>Ways to lower your monthly payment</h2>
+    <ul>
+      <li>Put down 20% if you can, to avoid PMI.</li>
+      <li>Shop at least three lenders; a small rate difference adds up to thousands over the loan.</li>
+      <li>Compare insurance quotes every year or two.</li>
+      <li>Look at the property tax rate before choosing a town: it can change the payment by hundreds a month.</li>
+    </ul>
+
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How is a mortgage payment calculated?</h3>
+      <p>Principal and interest use M = P × r(1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1). Property tax, insurance, HOA and PMI are added on top for the full monthly payment.</p>
+      <h3>When do I pay PMI?</h3>
+      <p>Usually when the down payment on a conventional loan is under 20%. It drops off automatically at 78% of the original home value, and you can often ask for removal at 80%.</p>
+      <h3>How much do extra mortgage payments save?</h3>
+      <p>Extra money goes straight to principal. On a $320,000 loan at 6.5% for 30 years, $200 a month extra saves about $105,000 in interest and ends the loan about 6.5 years early.</p>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+function payment(P, r, n) { return r > 0 ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n; }
+// Runs the loan month by month. Returns months, total interest, PMI months and yearly rows.
+function run(P, r, n, base, extra, pmiLimit) {
+  var bal = P, k = 0, interest = 0, pmiMonths = 0, rows = [], yp = 0, yi = 0;
+  while (bal > 0.005 && k < n) {
+    if (bal > pmiLimit) pmiMonths++;
+    var i = bal * r, pay = Math.min(bal + i, base + extra), pr = pay - i;
+    bal -= pr; interest += i; yp += pr; yi += i; k++;
+    if (k % 12 === 0 || bal <= 0.005 || k === n) { rows.push([Math.ceil(k / 12), yp, yi, Math.max(0, bal)]); yp = 0; yi = 0; }
+  }
+  return { months: k, interest: interest, pmiMonths: pmiMonths, rows: rows };
+}
+function yrsMo(m) { var y = Math.floor(m / 12), mo = m % 12; return (y ? y + " yr" + (y > 1 ? "s" : "") : "") + (y && mo ? " " : "") + (mo ? mo + " mo" : "") || "0 mo"; }
+function calc() {
+  var price = Math.max(0, num("price")), downPct = Math.min(100, Math.max(0, num("down")));
+  var rate = Math.max(0, num("rate")), term = Math.min(40, Math.max(1, Math.round(num("term") || 30)));
+  var P = price * (1 - downPct / 100), r = rate / 1200, n = term * 12;
+  var taxM = price * Math.max(0, num("tax")) / 1200, insM = Math.max(0, num("ins")) / 12, hoaM = Math.max(0, num("hoa"));
+  var pmiLimit = price * 0.78, hasPmi = P > price * 0.8 + 0.005 && num("pmi") > 0;   // PMI only with under 20% down; ends at 78%
+  var pmiM = hasPmi ? P * num("pmi") / 1200 : 0;
+  downNote.textContent = price > 0 ? money(price * downPct / 100) + " down, loan " + money(P) : "";
+  if (P <= 0) {
+    total.textContent = money(taxM + insM + hoaM); pi.textContent = money(0); intr.textContent = money(0);
+    totalNote.textContent = "no loan"; loanNote.textContent = ""; payoffNote.textContent = "";
+    msg.textContent = ""; extraMsg.textContent = ""; document.querySelector("#tbl tbody").innerHTML = "";
+    setBar(0, taxM, insM, hoaM); return;
+  }
+  var base = payment(P, r, n), plan = run(P, r, n, base, 0, hasPmi ? pmiLimit : Infinity);
+  var all = base + taxM + insM + hoaM + pmiM;
+  total.textContent = money(all);
+  totalNote.textContent = pmiM > 0 ? "incl. " + money(pmiM) + " PMI at first" : "tax, insurance" + (hoaM > 0 ? ", HOA" : "") + " included";
+  pi.textContent = money(base);
+  loanNote.textContent = money(P) + " over " + term + " yrs";
+  intr.textContent = money(plan.interest);
+  payoffNote.textContent = "total paid " + money(P + plan.interest);
+  setBar(base, taxM, insM, hoaM + pmiM);
+  msg.textContent = hasPmi
+    ? "PMI applies because the down payment is under 20%. At this pace it drops off after about " + yrsMo(plan.pmiMonths) + ", lowering the payment to " + money(all - pmiM) + "."
+    : "";
+
+  var extra = Math.max(0, num("extra")), shown = plan;
+  if (extra > 0) {
+    var fast = run(P, r, n, base, extra, hasPmi ? pmiLimit : Infinity);
+    extraMsg.textContent = "Paying " + money(extra) + " extra a month clears the loan in " + yrsMo(fast.months) +
+      " instead of " + yrsMo(plan.months) + " and saves " + money(plan.interest - fast.interest) + " in interest" +
+      (hasPmi && fast.pmiMonths < plan.pmiMonths ? ". PMI also ends " + yrsMo(plan.pmiMonths - fast.pmiMonths) + " sooner." : ".");
+    shown = fast;
+  } else extraMsg.textContent = "";
+  document.querySelector("#tbl tbody").innerHTML = shown.rows.map(function (x) {
+    return "<tr><td>" + x[0] + "</td><td>" + money(x[1]) + "</td><td>" + money(x[2]) + "</td><td>" + money(x[3]) + "</td></tr>";
+  }).join("");
+}
+function setBar(a, b, c, d) {
+  var t = a + b + c + d || 1;
+  bP.style.width = a / t * 100 + "%"; bT.style.width = b / t * 100 + "%"; bI.style.width = c / t * 100 + "%"; bO.style.width = d / t * 100 + "%";
+}
+document.querySelectorAll("input").forEach(function (i) { i.addEventListener("input", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>
