@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compound Interest Calculator – Daily, Monthly, Yearly Compounding</title>
+<meta name="description" content="Free compound interest calculator with monthly contributions. Choose daily, monthly, quarterly or annual compounding and see your future balance, interest earned and a year-by-year table.">
+<link rel="canonical" href="https://plainmoneytools.github.io/compound-interest-calculator/">
+<meta property="og:title" content="Compound Interest Calculator">
+<meta property="og:description" content="See how compound interest grows your money, with monthly contributions.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate compound interest?", "acceptedAnswer": {"@type": "Answer", "text": "Use A = P × (1 + r/n)^(n×t): P is the starting amount, r the yearly rate as a decimal, n the compounding periods per year and t the years. $10,000 at 7% compounded monthly for 20 years grows to about $40,387."}}, {"@type": "Question", "name": "Is daily or monthly compounding better?", "acceptedAnswer": {"@type": "Answer", "text": "Daily is slightly better, but the difference is small: on $10,000 at 7% for 20 years it is about $160. Compare accounts by APY, which already includes compounding."}}, {"@type": "Question", "name": "What is the rule of 72?", "acceptedAnswer": {"@type": "Answer", "text": "Divide 72 by the interest rate to estimate the years needed to double your money. At 8% a year, money doubles in roughly 9 years."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../mortgage-calculator/">Mortgage</a><a href="../auto-loan-calculator/">Auto loan</a><a href="../#all">All calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Compound Interest Calculator</h1>
+  <p class="lede">See how your money grows when interest earns interest. Add a monthly contribution, pick how often interest compounds, and get the future value with a year-by-year breakdown.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="p">Initial deposit</label><div class="money"><input id="p" type="number" min="0" step="500" value="10000" inputmode="decimal"></div></div>
+      <div class="field"><label for="c">Monthly contribution</label><div class="money"><input id="c" type="number" min="0" step="25" value="200" inputmode="decimal"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="rate">Interest rate (% per year)</label><input class="pct" id="rate" type="number" min="0" step="0.1" value="7" inputmode="decimal">
+        <div class="hint">Nominal yearly rate before compounding.</div></div>
+      <div class="field"><label for="yrs">Years</label><input class="pct" id="yrs" type="number" min="0" step="1" value="20" inputmode="decimal"></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="freq">Compounding</label><select id="freq"><option value="1">Annually</option><option value="2">Semiannually</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option><option value="365">Daily</option></select></div>
+      <div class="field"><label>Effective yearly yield (APY)</label><div id="apy" style="font-size:22px;font-weight:700;padding-top:10px">–</div></div>
+    </div>
+    <div class="results">
+      <div class="stat"><small>Future value</small><b id="fv">–</b><em id="fvNote"></em></div>
+      <div class="stat"><small>Total contributions</small><b id="contrib">–</b><em>initial + monthly deposits</em></div>
+      <div class="stat"><small>Interest earned</small><b id="intr">–</b><em id="intrNote"></em></div>
+    </div>
+    <div class="bar"><i id="bc" style="background:var(--needs)"></i><i id="bi" style="background:var(--save)"></i></div>
+    <div class="legend"><span style="--c:var(--needs)">Contributions</span><span style="--c:var(--save)">Interest</span></div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Year</th><th>Contributions</th><th>Interest</th><th>Balance</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>Free up more money to invest each month</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) shows where your money goes, so you can redirect more of it into savings that compound.</p></div>
+    <a class="btn" data-product="planner" href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>The compound interest formula</h2>
+    <p>For a single deposit: <b>A = P × (1 + r/n)<sup>n×t</sup></b>, where P is the starting amount, r the yearly rate as a decimal, n the number of times interest is compounded per year and t the number of years.</p>
+    <p><b>Example:</b> $10,000 at 7% compounded monthly for 20 years: 10,000 × (1 + 0.07/12)<sup>240</sup> ≈ <b>$40,387</b>. The same deposit with simple interest would reach only $24,000.</p>
+    <p>With regular monthly contributions, each deposit starts compounding from the month it is added. The calculator adds contributions at the end of each month and converts your compounding frequency into an equivalent monthly growth rate, so it handles any combination.</p>
+
+    <h2>Does compounding frequency matter?</h2>
+    <p>Less than most people think. $10,000 at 7% for 20 years, no contributions:</p>
+    <table class="cmp">
+      <tr><th>Compounding</th><th>Balance after 20 years</th></tr>
+      <tr><td>Annually</td><td>$38,697</td></tr>
+      <tr><td>Quarterly</td><td>$40,064</td></tr>
+      <tr><td>Monthly</td><td>$40,387</td></tr>
+      <tr><td>Daily</td><td>$40,547</td></tr>
+    </table>
+    <p>The rate and the number of years matter far more. That is why savings accounts quote an APY (annual percentage yield): it already includes compounding, so you can compare accounts directly.</p>
+
+    <h2>The rule of 72</h2>
+    <p>Divide 72 by the yearly rate to estimate how many years it takes money to double. At 6% it doubles in about 12 years; at 9%, about 8 years. The calculator shows the exact doubling time for your rate.</p>
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How do you calculate compound interest?</h3>
+      <p>Use A = P × (1 + r/n)^(n×t): P is the starting amount, r the yearly rate as a decimal, n the compounding periods per year and t the years. $10,000 at 7% compounded monthly for 20 years grows to about $40,387.</p>
+      <h3>Is daily or monthly compounding better?</h3>
+      <p>Daily is slightly better, but the difference is small: on $10,000 at 7% for 20 years it is about $160. Compare accounts by APY, which already includes compounding.</p>
+      <h3>What is the rule of 72?</h3>
+      <p>Divide 72 by the interest rate to estimate the years needed to double your money. At 8% a year, money doubles in roughly 9 years.</p>
+    </div>
+  </section>
+
+  <!--related--><section class="related"><h2>Related calculators</h2><div class="tools"><a href="../savings-rate-calculator/"><div class="card"><h3>Savings Rate Calculator</h3><p>See what percentage of your income you save and how that changes your timeline to financial independence.</p></div></a><a href="../savings-calculator/"><div class="card"><h3>Savings Calculator</h3><p>See how your savings grow with monthly deposits and compound interest, and what to save each month to hit a goal.</p></div></a><a href="../emergency-fund-calculator/"><div class="card"><h3>Emergency Fund Calculator</h3><p>Find your target emergency fund based on your essential costs and job security, and see when you will reach it.</p></div></a><a href="../fire-calculator/"><div class="card"><h3>FIRE Calculator</h3><p>Find your financial independence number and how many years until work becomes optional.</p></div></a></div></section><!--/related-->
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+
+function calc() {
+  var P = Math.max(0, num("p")), C = Math.max(0, num("c")), rate = Math.max(0, num("rate")) / 100;
+  var yrs = Math.min(60, Math.max(1, Math.round(num("yrs") || 1))), n = +document.getElementById("freq").value;
+  var g = Math.pow(1 + rate / n, n / 12), bal = P, rows = "", contributed = P;
+  apy.textContent = (rate > 0 ? ((Math.pow(1 + rate / n, n) - 1) * 100).toFixed(3) : "0.000") + "%";
+  for (var y = 1; y <= yrs; y++) {
+    var before = bal;
+    for (var m = 0; m < 12; m++) bal = bal * g + C;
+    contributed += C * 12;
+    rows += "<tr><td>" + y + "</td><td>" + money(contributed) + "</td><td>" + money(bal - before - C * 12) + "</td><td>" + money(bal) + "</td></tr>";
+  }
+  var interest = bal - contributed;
+  fv.textContent = money(bal);
+  fvNote.textContent = "after " + yrs + " years";
+  contrib.textContent = money(contributed);
+  intr.textContent = money(interest);
+  intrNote.textContent = bal > 0 ? Math.round(interest / bal * 100) + "% of the final balance" : "";
+  var w = bal > 0 ? contributed / bal : 1; bc.style.width = w * 100 + "%"; bi.style.width = (1 - w) * 100 + "%";
+  msg.textContent = rate > 0 ? "At " + (rate * 100) + "% compounded " + document.getElementById("freq").selectedOptions[0].text.toLowerCase() +
+    ", money doubles in about " + (Math.log(2) / Math.log(Math.pow(1 + rate / n, n))).toFixed(1) + " years (rule of 72 estimate: " + (72 / (rate * 100)).toFixed(1) + ")." : "";
+  document.querySelector("#tbl tbody").innerHTML = rows;
+}
+document.querySelectorAll("input,select").forEach(function (i) { i.addEventListener("input", calc); i.addEventListener("change", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>

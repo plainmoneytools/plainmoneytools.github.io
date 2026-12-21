@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Net Worth Calculator – Assets Minus Debts, Plus Liquid Net Worth</title>
+<meta name="description" content="Free net worth calculator. Add up your assets and debts to find your net worth and liquid net worth, with tips on what to include and how to grow it.">
+<link rel="canonical" href="https://plainmoneytools.github.io/net-worth-calculator/">
+<meta property="og:title" content="Net Worth Calculator">
+<meta property="og:description" content="What you own minus what you owe, in one minute.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate net worth?", "acceptedAnswer": {"@type": "Answer", "text": "Add up the current value of everything you own (cash, investments, retirement accounts, home and vehicles at resale value) and subtract everything you owe (mortgage, car loans, student loans, credit cards). The result is your net worth."}}, {"@type": "Question", "name": "Should I include my house in my net worth?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, at a realistic sale price, with the mortgage balance counted as a debt. Your home equity is part of net worth. Also look at liquid net worth, which leaves the house and car out."}}, {"@type": "Question", "name": "Is negative net worth bad?", "acceptedAnswer": {"@type": "Answer", "text": "It is common early in life, especially with student loans or a new mortgage. Focus on the trend: if your net worth rises each year, you are moving in the right direction."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../mortgage-calculator/">Mortgage</a><a href="../auto-loan-calculator/">Auto loan</a><a href="../#all">All calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Net Worth Calculator</h1>
+  <p class="lede">Add up what you own and what you owe to get your net worth, plus your liquid net worth: the part you could actually use if you needed it.</p>
+
+  <div class="card">
+    <h2 style="font-size:18px;margin:0 0 4px">What you own</h2>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="cash">Cash: checking, savings, emergency fund</label><div class="money"><input id="cash" type="number" min="0" step="500" value="12000" inputmode="decimal"></div></div>
+      <div class="field"><label for="ret">Retirement accounts: 401(k), IRA</label><div class="money"><input id="ret" type="number" min="0" step="1000" value="45000" inputmode="decimal"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="inv">Other investments: brokerage, crypto</label><div class="money"><input id="inv" type="number" min="0" step="500" value="8000" inputmode="decimal"></div></div>
+      <div class="field"><label for="home">Home value (what it would sell for)</label><div class="money"><input id="home" type="number" min="0" step="5000" value="350000" inputmode="decimal"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="car">Vehicles (resale value)</label><div class="money"><input id="car" type="number" min="0" step="500" value="15000" inputmode="decimal"></div></div>
+      <div class="field"><label for="oth">Other assets</label><div class="money"><input id="oth" type="number" min="0" step="500" value="0" inputmode="decimal"></div>
+        <div class="hint">Only things you could realistically sell.</div></div>
+    </div>
+    <h2 style="font-size:18px;margin:18px 0 4px">What you owe</h2>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="mort">Mortgage balance</label><div class="money"><input id="mort" type="number" min="0" step="5000" value="280000" inputmode="decimal"></div></div>
+      <div class="field"><label for="auto">Car loans</label><div class="money"><input id="auto" type="number" min="0" step="500" value="9000" inputmode="decimal"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="stud">Student loans</label><div class="money"><input id="stud" type="number" min="0" step="500" value="22000" inputmode="decimal"></div></div>
+      <div class="field"><label for="cc">Credit cards</label><div class="money"><input id="cc" type="number" min="0" step="100" value="3500" inputmode="decimal"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="othd">Other debts</label><div class="money"><input id="othd" type="number" min="0" step="500" value="0" inputmode="decimal"></div></div>
+      <div class="field"></div>
+    </div>
+    <div class="results">
+      <div class="stat"><small>Net worth</small><b id="nw">–</b><em id="nwNote"></em></div>
+      <div class="stat"><small>Total assets</small><b id="ta">–</b><em id="taNote"></em></div>
+      <div class="stat"><small>Total debts</small><b id="td">–</b><em id="tdNote"></em></div>
+    </div>
+    <div class="bar"><i id="bA" style="background:var(--save)"></i><i id="bD" style="background:var(--bad)"></i></div>
+    <div class="legend"><span style="--c:var(--save)">Assets</span><span style="--c:var(--bad)">Debts</span></div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+  </div>
+
+  <div class="cta">
+    <div><b>Track it all year, not once</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) tracks your income, spending and savings rate every month, the habits that grow net worth.</p></div>
+    <a class="btn" data-product="planner" href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>How to calculate your net worth</h2>
+    <p><b>Net worth = everything you own − everything you owe</b></p>
+    <p>Add up your assets at what they would sell for today, not what you paid, then subtract every debt balance. With the default numbers above, assets of $430,000 minus debts of $314,500 give a net worth of <b>$115,500</b>.</p>
+    <p>It is normal for net worth to be low or even negative early on, especially with student loans or a new mortgage. What matters is the direction: tracking it once or twice a year shows whether your money habits are working.</p>
+
+    <h2>What to include</h2>
+    <ul>
+      <li><b>Include:</b> cash, retirement accounts, investments, your home and vehicles at realistic resale value, and anything valuable you could sell.</li>
+      <li><b>Leave out:</b> everyday belongings like furniture and clothes, which rarely sell for much, and future income such as your salary.</li>
+      <li><b>Debts:</b> use the current payoff balance of every loan and card, including the full mortgage balance.</li>
+    </ul>
+
+    <h2>Liquid net worth</h2>
+    <p>Your home and car are real assets, but you cannot spend them without selling. Liquid net worth counts only cash and investments you could access, minus your debts other than the mortgage and car loans. It is a better measure of how well you could handle a job loss or a large bill. The calculator shows both.</p>
+
+    <h2>How to grow your net worth</h2>
+    <ul>
+      <li>Pay off high-interest debt first: every dollar of card debt repaid is a guaranteed return at the card's rate.</li>
+      <li>Raise your savings rate and invest the difference automatically.</li>
+      <li>Avoid financing things that lose value quickly, like cars, for long terms.</li>
+    </ul>
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How do you calculate net worth?</h3>
+      <p>Add up the current value of everything you own (cash, investments, retirement accounts, home and vehicles at resale value) and subtract everything you owe (mortgage, car loans, student loans, credit cards). The result is your net worth.</p>
+      <h3>Should I include my house in my net worth?</h3>
+      <p>Yes, at a realistic sale price, with the mortgage balance counted as a debt. Your home equity is part of net worth. Also look at liquid net worth, which leaves the house and car out.</p>
+      <h3>Is negative net worth bad?</h3>
+      <p>It is common early in life, especially with student loans or a new mortgage. Focus on the trend: if your net worth rises each year, you are moving in the right direction.</p>
+    </div>
+  </section>
+
+  <!--related--><section class="related"><h2>Related calculators</h2><div class="tools"><a href="../savings-rate-calculator/"><div class="card"><h3>Savings Rate Calculator</h3><p>See what percentage of your income you save and how that changes your timeline to financial independence.</p></div></a><a href="../savings-calculator/"><div class="card"><h3>Savings Calculator</h3><p>See how your savings grow with monthly deposits and compound interest, and what to save each month to hit a goal.</p></div></a><a href="../emergency-fund-calculator/"><div class="card"><h3>Emergency Fund Calculator</h3><p>Find your target emergency fund based on your essential costs and job security, and see when you will reach it.</p></div></a><a href="../fire-calculator/"><div class="card"><h3>FIRE Calculator</h3><p>Find your financial independence number and how many years until work becomes optional.</p></div></a></div></section><!--/related-->
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+
+function calc() {
+  var a = ["cash", "ret", "inv", "home", "car", "oth"].map(function (k) { return Math.max(0, num(k)); });
+  var d = ["mort", "auto", "stud", "cc", "othd"].map(function (k) { return Math.max(0, num(k)); });
+  var A = a.reduce(function (x, y) { return x + y; }, 0), D = d.reduce(function (x, y) { return x + y; }, 0), N = A - D;
+  var liquid = a[0] + a[1] + a[2] - (d[2] + d[3] + d[4]);
+  nw.textContent = money(N);
+  nw.style.color = N < 0 ? "var(--bad)" : "";
+  nwNote.textContent = "liquid net worth " + money(liquid);
+  ta.textContent = money(A);
+  taNote.textContent = A > 0 ? Math.round((a[3] + a[4]) / A * 100) + "% in home and vehicles" : "";
+  td.textContent = money(D);
+  tdNote.textContent = A > 0 ? "debt-to-asset ratio " + Math.round(D / A * 100) + "%" : "";
+  var t = A + D || 1; bA.style.width = A / t * 100 + "%"; bD.style.width = D / t * 100 + "%";
+  msg.textContent = A + D === 0 ? "" : N < 0 ? "Negative net worth is common with student loans or a new mortgage. Paying down the highest-rate debt first will move this number fastest."
+    : d[3] > 0 ? "Paying off the " + money(d[3]) + " credit card balance is usually the best guaranteed return available."
+    : "Recalculate every six or twelve months and watch the trend.";
+}
+document.querySelectorAll("input,select").forEach(function (i) { i.addEventListener("input", calc); i.addEventListener("change", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Much House Can I Afford? Calculator (28/36 Rule)</title>
+<meta name="description" content="Free house affordability calculator. Enter your income, debts and down payment to see how much house you can afford under the 28/36 rule, with taxes, insurance and PMI included.">
+<link rel="canonical" href="https://plainmoneytools.github.io/house-affordability-calculator/">
+<meta property="og:title" content="How Much House Can I Afford?">
+<meta property="og:description" content="Your maximum home price under the 28/36 rule, with taxes, insurance and PMI.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much house can I afford on my salary?", "acceptedAnswer": {"@type": "Answer", "text": "A common guide is the 28/36 rule: keep your total housing payment under 28% of gross monthly income and all debt payments under 36%. On $90,000 a year with $500 of other debts and $40,000 down at 6.5%, that points to a home of about $287,000."}}, {"@type": "Question", "name": "Does the 28/36 rule include property tax and insurance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The 28% limit applies to the full housing payment: principal, interest, property tax, homeowners insurance, HOA dues and PMI, not just the loan payment."}}, {"@type": "Question", "name": "Should I use gross or net income?", "acceptedAnswer": {"@type": "Answer", "text": "Lenders use gross income, before tax, so this calculator does too. If you want a more cautious budget, choose the Comfortable guideline or check the payment against your take-home pay."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../mortgage-calculator/">Mortgage</a><a href="../auto-loan-calculator/">Auto loan</a><a href="../#all">All calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>How Much House Can I Afford?</h1>
+  <p class="lede">Enter your income, debts and savings to see the most expensive home that fits the 28/36 rule lenders use, with property tax, insurance and PMI counted in the payment.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="inc">Gross household income (per year)</label><div class="money"><input id="inc" type="number" min="0" step="1000" value="90000" inputmode="decimal"></div>
+        <div class="hint">Before tax, everyone on the loan.</div></div>
+      <div class="field"><label for="debts">Other monthly debt payments</label><div class="money"><input id="debts" type="number" min="0" step="50" value="500" inputmode="decimal"></div>
+        <div class="hint">Car, student loans, card minimums. Not rent.</div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="down">Down payment saved</label><div class="money"><input id="down" type="number" min="0" step="1000" value="40000" inputmode="decimal"></div></div>
+      <div class="field"><label for="rate">Mortgage rate (% per year)</label><input class="pct" id="rate" type="number" min="0" step="0.125" value="6.5" inputmode="decimal"></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="tax">Property tax (% of price per year)</label><input class="pct" id="tax" type="number" min="0" step="0.05" value="1.1" inputmode="decimal"></div>
+      <div class="field"><label for="ins">Home insurance (per year)</label><div class="money"><input id="ins" type="number" min="0" step="100" value="1800" inputmode="decimal"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="hoa">HOA dues (per month)</label><div class="money"><input id="hoa" type="number" min="0" step="10" value="0" inputmode="decimal"></div></div>
+      <div class="field"><label for="pmi">PMI (% of loan per year)</label><input class="pct" id="pmi" type="number" min="0" step="0.05" value="0.6" inputmode="decimal">
+        <div class="hint">Applies only with under 20% down.</div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="term">Loan term</label><select id="term"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
+      <div class="field"><label for="rule">Guideline</label><select id="rule"><option value="0.25,0.33">Comfortable (25% / 33%)</option><option value="0.28,0.36" selected>Standard 28/36 rule</option><option value="0.31,0.43">Stretch (31% / 43%)</option></select></div>
+    </div>
+    <div class="results">
+      <div class="stat"><small>Home you can afford</small><b id="price">–</b><em id="priceNote"></em></div>
+      <div class="stat"><small>Monthly housing payment</small><b id="pay">–</b><em id="payNote"></em></div>
+      <div class="stat"><small>Loan amount</small><b id="loan">–</b><em id="loanNote"></em></div>
+    </div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Guideline</th><th>Max payment</th><th>Home price</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>Make sure the payment fits your real budget</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) shows what you actually spend each month, so you can see what is left after a new house payment.</p></div>
+    <a class="btn" data-product="planner" href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>How much house can I afford?</h2>
+    <p>Lenders mostly look at two ratios, together called the <b>28/36 rule</b>:</p>
+    <ul>
+      <li><b>Front-end ratio:</b> your full housing payment (principal, interest, property tax, insurance, HOA and PMI) should be no more than about 28% of your gross monthly income.</li>
+      <li><b>Back-end ratio:</b> housing plus every other debt payment should be no more than about 36% of gross monthly income.</li>
+    </ul>
+    <p>The calculator uses whichever limit is lower, then works backwards to the most expensive home whose full monthly cost fits, given your down payment and rate.</p>
+    <p><b>Example:</b> a household earning $90,000 a year has $7,500 a month before tax. 28% of that is $2,100; 36% is $2,700, minus $500 of other debts leaves $2,200. The lower figure, $2,100, is the housing budget. With $40,000 down at 6.5% for 30 years, that budget buys a home of about $287,000, including property tax, insurance and PMI.</p>
+
+    <h2>Why the lender's number is not your number</h2>
+    <p>Lenders can approve a payment well above 28% of income, especially on FHA loans. Approval tells you what the bank will lend, not what fits your life. Before you stretch, check that the payment still leaves room for savings, an emergency fund and the costs of owning: repairs and maintenance often run around 1% of the home's value a year.</p>
+
+    <h2>Ways to afford more house</h2>
+    <ul>
+      <li>Pay down other debts: every $100 less in monthly payments raises your back-end budget by $100.</li>
+      <li>Save toward 20% down to remove PMI and borrow less.</li>
+      <li>Shop rates with several lenders; a lower rate raises the price you can afford.</li>
+      <li>Compare areas with lower property tax rates.</li>
+    </ul>
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How much house can I afford on my salary?</h3>
+      <p>A common guide is the 28/36 rule: keep your total housing payment under 28% of gross monthly income and all debt payments under 36%. On $90,000 a year with $500 of other debts and $40,000 down at 6.5%, that points to a home of about $287,000.</p>
+      <h3>Does the 28/36 rule include property tax and insurance?</h3>
+      <p>Yes. The 28% limit applies to the full housing payment: principal, interest, property tax, homeowners insurance, HOA dues and PMI, not just the loan payment.</p>
+      <h3>Should I use gross or net income?</h3>
+      <p>Lenders use gross income, before tax, so this calculator does too. If you want a more cautious budget, choose the Comfortable guideline or check the payment against your take-home pay.</p>
+    </div>
+  </section>
+
+  <!--related--><section class="related"><h2>Related calculators</h2><div class="tools"><a href="../mortgage-calculator/"><div class="card"><h3>Mortgage Calculator</h3><p>Your full monthly house payment with tax, insurance and PMI, total interest, and what extra payments save.</p></div></a><a href="../auto-loan-calculator/"><div class="card"><h3>Auto Loan Calculator</h3><p>Your monthly car payment with tax, fees and trade-in, and how 36 to 84 month loans compare.</p></div></a><a href="../50-30-20-budget-calculator/"><div class="card"><h3>50/30/20 Budget Calculator</h3><p>Split your take-home pay into needs, wants and savings, and compare with what you spend now.</p></div></a><a href="../savings-rate-calculator/"><div class="card"><h3>Savings Rate Calculator</h3><p>See what percentage of your income you save and how that changes your timeline to financial independence.</p></div></a></div></section><!--/related-->
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+
+function factor(r, n) { return r > 0 ? r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : 1 / n; }
+function solve(front, back, inc, debts, down, K, t, insM, hoa, pmiRate) {
+  var maxPay = Math.min(front * inc / 12, back * inc / 12 - debts);
+  var fixed = insM + hoa;
+  if (maxPay <= fixed) return { maxPay: maxPay, price: 0 };
+  var p = (maxPay - fixed + down * K) / (K + t), pm = 0;
+  if (down < 0.2 * p && pmiRate > 0) { pm = pmiRate / 1200; p = (maxPay - fixed + down * (K + pm)) / (K + pm + t); }
+  if (p < down) p = down;  // savings alone cover a home this size
+  var L = Math.max(0, p - down);
+  return { maxPay: maxPay, price: p, loan: L, pi: L * K, tax: p * t, pmi: L * pm, fixed: fixed, binding: front * inc / 12 <= back * inc / 12 - debts ? "front" : "back" };
+}
+function calc() {
+  var inc = Math.max(0, num("inc")), debts = Math.max(0, num("debts")), down = Math.max(0, num("down"));
+  var r = Math.max(0, num("rate")) / 1200, n = +document.getElementById("term").value * 12, K = factor(r, n);
+  var t = Math.max(0, num("tax")) / 1200, insM = Math.max(0, num("ins")) / 12, hoa = Math.max(0, num("hoa")), pmiRate = Math.max(0, num("pmi"));
+  var rule = document.getElementById("rule").value.split(",").map(Number);
+  var s = solve(rule[0], rule[1], inc, debts, down, K, t, insM, hoa, pmiRate);
+  if (!(s.price > 0)) {
+    price.textContent = "–"; pay.textContent = "–"; loan.textContent = "–"; priceNote.textContent = ""; payNote.textContent = ""; loanNote.textContent = "";
+    msg.textContent = inc > 0 ? "Your other debt payments use up the whole budget under this guideline. Paying them down is the fastest way to qualify." : "";
+  } else {
+    var total = s.pi + s.tax + s.pmi + s.fixed;
+    price.textContent = money(s.price);
+    priceNote.textContent = money(down) + " down (" + Math.round(down / s.price * 100) + "%)";
+    pay.textContent = money(total);
+    payNote.textContent = money(s.pi) + " loan + " + money(s.tax + s.fixed + s.pmi) + " tax, ins." + (s.pmi > 0 ? ", PMI" : "");
+    loan.textContent = money(s.loan);
+    loanNote.textContent = "at " + num("rate") + "% for " + n / 12 + " years";
+    msg.textContent = (s.binding === "front" ? "Limited by the housing ratio (" + Math.round(rule[0] * 100) + "% of gross income)." : "Limited by your other debts: housing plus debts must stay under " + Math.round(rule[1] * 100) + "% of gross income.") +
+      (s.pmi > 0 ? " PMI of about " + money(s.pmi) + " a month is included because the down payment is under 20%." : "");
+  }
+  var rows = [["Comfortable 25/33", 0.25, 0.33], ["Standard 28/36", 0.28, 0.36], ["Stretch 31/43", 0.31, 0.43]];
+  document.querySelector("#tbl tbody").innerHTML = rows.map(function (g) {
+    var x = solve(g[1], g[2], inc, debts, down, K, t, insM, hoa, pmiRate), b = g[1] === rule[0] ? ["<b>", "</b>"] : ["", ""];
+    return "<tr><td>" + b[0] + g[0] + b[1] + "</td><td>" + b[0] + (x.maxPay > 0 ? money(x.maxPay) : "–") + b[1] + "</td><td>" + b[0] + (x.price > 0 ? money(x.price) : "–") + b[1] + "</td></tr>";
+  }).join("");
+}
+document.querySelectorAll("input,select").forEach(function (i) { i.addEventListener("input", calc); i.addEventListener("change", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>

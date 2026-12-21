@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hourly to Salary Calculator – Convert Hourly Wage to Yearly Pay</title>
+<meta name="description" content="Free hourly to salary calculator. Convert an hourly wage to yearly, monthly, biweekly and weekly pay, or a salary back to an hourly rate. Includes an hourly to salary table.">
+<link rel="canonical" href="https://plainmoneytools.github.io/hourly-to-salary-calculator/">
+<meta property="og:title" content="Hourly to Salary Calculator">
+<meta property="og:description" content="Convert hourly pay to yearly, monthly and biweekly pay, or a salary to hourly.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is $25 an hour per year?", "acceptedAnswer": {"@type": "Answer", "text": "About $52,000 a year before tax at 40 hours a week for 52 weeks (2,080 hours). That is about $4,333 a month or $2,000 every two weeks."}}, {"@type": "Question", "name": "How do I convert a salary to an hourly rate?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the yearly salary by the hours you work in a year. For full time that is 2,080 hours, so $60,000 a year is about $28.85 an hour."}}, {"@type": "Question", "name": "Does this include taxes?", "acceptedAnswer": {"@type": "Answer", "text": "No. These are gross amounts before federal, state and payroll taxes and other deductions. Your take-home pay will be lower."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../mortgage-calculator/">Mortgage</a><a href="../auto-loan-calculator/">Auto loan</a><a href="../#all">All calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Hourly to Salary Calculator</h1>
+  <p class="lede">Convert an hourly wage to yearly, monthly, biweekly and weekly pay, or type a salary to get the hourly rate. Adjust hours and paid weeks for part-time or unpaid time off.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="hourly">Hourly wage</label><div class="money"><input id="hourly" type="number" min="0" step="0.5" value="25" inputmode="decimal"></div>
+        <div class="hint">Change this or the salary; the other updates.</div></div>
+      <div class="field"><label for="salary">Yearly salary</label><div class="money"><input id="salary" type="number" min="0" step="1000" value="52000" inputmode="decimal"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="hours">Hours per week</label><input class="pct" id="hours" type="number" min="0" step="1" value="40" inputmode="decimal"></div>
+      <div class="field"><label for="weeks">Paid weeks per year</label><input class="pct" id="weeks" type="number" min="0" step="1" value="52" inputmode="decimal">
+        <div class="hint">52 if paid time off is paid. Use fewer for unpaid weeks.</div></div>
+    </div>
+    <div class="results">
+      <div class="stat"><small>Per year</small><b id="yr">–</b><em id="yrNote"></em></div>
+      <div class="stat"><small>Per month</small><b id="mo">–</b><em>yearly ÷ 12</em></div>
+      <div class="stat"><small>Every two weeks</small><b id="bw">–</b><em>26 paychecks a year</em></div>
+    </div>
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Period</th><th>Gross pay</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="hint" style="margin-top:14px">All amounts are before tax and deductions.</p>
+  </div>
+
+  <div class="cta">
+    <div><b>Turn your paycheck into a plan</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) takes your monthly income and shows where every dollar goes, month by month.</p></div>
+    <a class="btn" data-product="planner" href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>How to convert hourly pay to a yearly salary</h2>
+    <p><b>Yearly salary = hourly wage × hours per week × paid weeks per year</b></p>
+    <p>A full-time year is usually counted as 40 hours × 52 weeks = <b>2,080 hours</b>. So $25 an hour × 2,080 = <b>$52,000 a year</b>. A quick shortcut: double the hourly rate and add three zeros ($25 → about $50,000), which slightly underestimates.</p>
+    <p>To go the other way, divide the salary by 2,080: $60,000 a year is about $28.85 an hour.</p>
+
+    <h2>Hourly to salary table</h2>
+    <p>Full time, 40 hours a week, 52 paid weeks, before tax:</p>
+    <table class="cmp">
+      <tr><th>Hourly</th><th>Per year</th><th>Per month</th></tr>
+      <tr><td>$15</td><td>$31,200</td><td>$2,600</td></tr>
+      <tr><td>$20</td><td>$41,600</td><td>$3,467</td></tr>
+      <tr><td>$25</td><td>$52,000</td><td>$4,333</td></tr>
+      <tr><td>$30</td><td>$62,400</td><td>$5,200</td></tr>
+      <tr><td>$35</td><td>$72,800</td><td>$6,067</td></tr>
+      <tr><td>$40</td><td>$83,200</td><td>$6,933</td></tr>
+      <tr><td>$50</td><td>$104,000</td><td>$8,667</td></tr>
+    </table>
+
+    <h2>Comparing a job offer</h2>
+    <p>When comparing an hourly job with a salaried one, check three things the headline number hides: whether time off is paid (if not, use fewer paid weeks above), whether overtime is paid at 1.5× (salaried roles often have no overtime pay), and benefits such as health insurance and retirement matching, which can be worth thousands a year.</p>
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How much is $25 an hour per year?</h3>
+      <p>About $52,000 a year before tax at 40 hours a week for 52 weeks (2,080 hours). That is about $4,333 a month or $2,000 every two weeks.</p>
+      <h3>How do I convert a salary to an hourly rate?</h3>
+      <p>Divide the yearly salary by the hours you work in a year. For full time that is 2,080 hours, so $60,000 a year is about $28.85 an hour.</p>
+      <h3>Does this include taxes?</h3>
+      <p>No. These are gross amounts before federal, state and payroll taxes and other deductions. Your take-home pay will be lower.</p>
+    </div>
+  </section>
+
+  <!--related--><section class="related"><h2>Related calculators</h2><div class="tools"><a href="../50-30-20-budget-calculator/"><div class="card"><h3>50/30/20 Budget Calculator</h3><p>Split your take-home pay into needs, wants and savings, and compare with what you spend now.</p></div></a><a href="../savings-rate-calculator/"><div class="card"><h3>Savings Rate Calculator</h3><p>See what percentage of your income you save and how that changes your timeline to financial independence.</p></div></a><a href="../savings-calculator/"><div class="card"><h3>Savings Calculator</h3><p>See how your savings grow with monthly deposits and compound interest, and what to save each month to hit a goal.</p></div></a><a href="../emergency-fund-calculator/"><div class="card"><h3>Emergency Fund Calculator</h3><p>Find your target emergency fund based on your essential costs and job security, and see when you will reach it.</p></div></a></div></section><!--/related-->
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+
+var lastEdited = "hourly";
+document.getElementById("salary").addEventListener("input", function () { lastEdited = "salary"; });
+document.getElementById("hourly").addEventListener("input", function () { lastEdited = "hourly"; });
+function calc() {
+  var hours = Math.max(0, num("hours")), weeks = Math.min(52, Math.max(0, num("weeks"))), totalH = hours * weeks;
+  var h, y;
+  if (lastEdited === "salary") { y = Math.max(0, num("salary")); h = totalH > 0 ? y / totalH : 0; document.getElementById("hourly").value = h ? (Math.round(h * 100) / 100) : 0; }
+  else { h = Math.max(0, num("hourly")); y = h * totalH; document.getElementById("salary").value = Math.round(y); }
+  yr.textContent = money(y);
+  yrNote.textContent = totalH.toLocaleString("en-US") + " paid hours";
+  mo.textContent = money(y / 12);
+  bw.textContent = money(y / 26);
+  var cents = function (n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var rows = [["Hourly", cents(h)], ["Daily (" + (hours / 5).toFixed(hours % 5 ? 1 : 0) + " hours)", cents(h * hours / 5)], ["Weekly", cents(h * hours)], ["Every two weeks", cents(y / 26)], ["Twice a month", cents(y / 24)], ["Monthly", cents(y / 12)], ["Yearly", cents(y)]];
+  document.querySelector("#tbl tbody").innerHTML = rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("");
+}
+document.querySelectorAll("input,select").forEach(function (i) { i.addEventListener("input", calc); i.addEventListener("change", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>

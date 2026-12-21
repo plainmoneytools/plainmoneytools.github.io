@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PlainMoneyTools – Free Budget &amp; Savings Calculators</title>
-<meta name="description" content="Simple, free money calculators: 50/30/20 budget, savings rate, savings growth, emergency fund, debt payoff, credit card payoff, mortgage, auto loan, FIRE and rental property calculators. No sign-up, nothing stored.">
+<meta name="description" content="Simple, free money calculators: 50/30/20 budget, savings rate, savings, emergency fund, debt payoff, credit card payoff, mortgage, auto loan, fire, rental property, house affordability, compound interest, hourly to salary, net worth. No sign-up, nothing stored.">
 <link rel="canonical" href="https://plainmoneytools.github.io/">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js"></script>
@@ -12,23 +12,37 @@
 <body>
 <header class="site"><div class="wrap">
   <a class="logo" href="./">Plain<span>Money</span>Tools</a>
-  <nav><a href="50-30-20-budget-calculator/">50/30/20</a><a href="savings-rate-calculator/">Savings rate</a><a href="savings-calculator/">Savings growth</a><a href="emergency-fund-calculator/">Emergency fund</a><a href="debt-payoff-calculator/">Debt payoff</a><a href="credit-card-payoff-calculator/">Credit card</a><a href="mortgage-calculator/">Mortgage</a><a href="auto-loan-calculator/">Auto loan</a><a href="fire-calculator/">FIRE</a><a href="rental-property-calculator/">Rental property</a></nav>
+  <nav><a href="50-30-20-budget-calculator/">50/30/20</a><a href="savings-rate-calculator/">Savings rate</a><a href="debt-payoff-calculator/">Debt payoff</a><a href="mortgage-calculator/">Mortgage</a><a href="auto-loan-calculator/">Auto loan</a><a href="#all">All calculators</a></nav>
 </div></header>
 <main class="wrap">
   <h1>Free money calculators, no sign-up</h1>
   <p class="lede">Quick answers to everyday budgeting questions. Everything runs in your browser; nothing you type is stored or sent.</p>
-  <div class="tools">
+  <!--grid--><div id="all">
+  <h2 class="cat">Budgeting & income</h2><div class="tools">
     <a href="50-30-20-budget-calculator/"><div class="card"><h3>50/30/20 Budget Calculator</h3><p>Split your take-home pay into needs, wants and savings, and compare with what you spend now.</p></div></a>
+    <a href="hourly-to-salary-calculator/"><div class="card"><h3>Hourly to Salary Calculator</h3><p>Convert an hourly wage to yearly, monthly and biweekly pay, or a salary back to an hourly rate.</p></div></a>
+  </div>
+  <h2 class="cat">Saving & investing</h2><div class="tools">
     <a href="savings-rate-calculator/"><div class="card"><h3>Savings Rate Calculator</h3><p>See what percentage of your income you save and how that changes your timeline to financial independence.</p></div></a>
     <a href="savings-calculator/"><div class="card"><h3>Savings Calculator</h3><p>See how your savings grow with monthly deposits and compound interest, and what to save each month to hit a goal.</p></div></a>
     <a href="emergency-fund-calculator/"><div class="card"><h3>Emergency Fund Calculator</h3><p>Find your target emergency fund based on your essential costs and job security, and see when you will reach it.</p></div></a>
+    <a href="fire-calculator/"><div class="card"><h3>FIRE Calculator</h3><p>Find your financial independence number and how many years until work becomes optional.</p></div></a>
+    <a href="compound-interest-calculator/"><div class="card"><h3>Compound Interest Calculator</h3><p>Future value with monthly contributions and daily, monthly or yearly compounding, plus a yearly table.</p></div></a>
+    <a href="net-worth-calculator/"><div class="card"><h3>Net Worth Calculator</h3><p>Add up what you own and what you owe to find your net worth and liquid net worth.</p></div></a>
+  </div>
+  <h2 class="cat">Debt</h2><div class="tools">
     <a href="debt-payoff-calculator/"><div class="card"><h3>Debt Payoff Calculator</h3><p>Compare the snowball and avalanche methods: your debt-free date, total interest and which debt to pay first.</p></div></a>
     <a href="credit-card-payoff-calculator/"><div class="card"><h3>Credit Card Payoff Calculator</h3><p>How long to pay off your card, the total interest, and what paying only the minimum really costs.</p></div></a>
+  </div>
+  <h2 class="cat">Home & car</h2><div class="tools">
     <a href="mortgage-calculator/"><div class="card"><h3>Mortgage Calculator</h3><p>Your full monthly house payment with tax, insurance and PMI, total interest, and what extra payments save.</p></div></a>
     <a href="auto-loan-calculator/"><div class="card"><h3>Auto Loan Calculator</h3><p>Your monthly car payment with tax, fees and trade-in, and how 36 to 84 month loans compare.</p></div></a>
-    <a href="fire-calculator/"><div class="card"><h3>FIRE Calculator</h3><p>Find your financial independence number and how many years until work becomes optional.</p></div></a>
+    <a href="house-affordability-calculator/"><div class="card"><h3>House Affordability Calculator</h3><p>How much house you can afford on your income under the 28/36 rule, with taxes, insurance and PMI.</p></div></a>
+  </div>
+  <h2 class="cat">Real estate</h2><div class="tools">
     <a href="rental-property-calculator/"><div class="card"><h3>Rental Property Calculator</h3><p>Check a rental deal before you buy: monthly cash flow, cap rate, cash-on-cash return and DSCR.</p></div></a>
   </div>
+  </div><!--/grid-->
   <div class="cta">
     <div><b>2027 Personal Budget Planner</b>
       <p>An Excel &amp; Google Sheets template that tracks income, spending and savings for the whole year, with a dashboard that updates itself.</p></div>
