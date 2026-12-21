@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Loan Calculator – Car Payment with Tax, Trade-In &amp; Fees</title>
+<meta name="description" content="Free auto loan calculator. Find your monthly car payment including sales tax, fees, down payment and trade-in, the total interest, and how 36 to 84 month loans compare.">
+<link rel="canonical" href="https://plainmoneytools.github.io/auto-loan-calculator/">
+<meta property="og:title" content="Auto Loan Calculator – Monthly Car Payment">
+<meta property="og:description" content="Your car payment with tax, fees and trade-in, and what a longer loan really costs.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is a car payment calculated?","acceptedAnswer":{"@type":"Answer","text":"First work out the amount financed: price plus sales tax and fees, minus your down payment and trade-in value, plus anything you still owe on the trade-in. Then apply the loan formula M = P × r(1+r)^n ÷ ((1+r)^n − 1), where r is the APR divided by 12 and n is the number of months."}},
+{"@type":"Question","name":"Is a 72 or 84 month car loan a good idea?","acceptedAnswer":{"@type":"Answer","text":"A longer loan lowers the monthly payment but raises the total interest, and cars lose value quickly, so you can owe more than the car is worth for years. On a $34,250 loan at 7.5%, stretching from 60 to 84 months cuts the payment by about $161 a month but adds about $2,950 in interest."}},
+{"@type":"Question","name":"How much car can I afford?","acceptedAnswer":{"@type":"Answer","text":"A common guideline is the 20/4/10 rule: put at least 20% down, finance for no more than 4 years, and keep the car payment plus insurance and fuel under 10% of your gross monthly income. It is a rule of thumb, not a requirement."}}
+]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../savings-calculator/">Savings growth</a><a href="../emergency-fund-calculator/">Emergency fund</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../credit-card-payoff-calculator/">Credit card</a><a href="../mortgage-calculator/">Mortgage</a><a href="../auto-loan-calculator/">Auto loan</a><a href="../fire-calculator/">FIRE</a><a href="../rental-property-calculator/">Rental property</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Auto Loan Calculator</h1>
+  <p class="lede">Find your monthly car payment with sales tax, fees, down payment and trade-in included, and see what a longer loan really costs before you sit down with the dealer.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="price">Vehicle price</label><div class="money"><input id="price" type="number" min="0" step="500" value="35000" inputmode="decimal"></div></div>
+      <div class="field"><label for="down">Down payment</label><div class="money"><input id="down" type="number" min="0" step="500" value="4000" inputmode="decimal"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="apr">Interest rate (APR %)</label><input id="apr" class="pct" type="number" min="0" max="30" step="0.1" value="7.5" inputmode="decimal">
+        <div class="hint">From your bank, credit union or dealer offer.</div></div>
+      <div class="field"><label for="term">Loan term (months)</label><input id="term" class="pct" type="number" min="12" max="96" step="12" value="60" inputmode="numeric">
+        <div class="hint">Common terms: 36, 48, 60, 72, 84.</div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="tax">Sales tax (%)</label><input id="tax" class="pct" type="number" min="0" max="15" step="0.25" value="7" inputmode="decimal">
+        <div class="hint">Charged on the price minus trade-in, as in most states.</div></div>
+      <div class="field"><label for="fees">Title, registration &amp; dealer fees</label><div class="money"><input id="fees" type="number" min="0" step="50" value="800" inputmode="decimal"></div></div>
+    </div>
+    <details id="tradeBox">
+      <summary>I have a trade-in</summary>
+      <div class="row" style="grid-template-columns:1fr 1fr;margin-top:12px">
+        <div class="field"><label for="trade">Trade-in value</label><div class="money"><input id="trade" type="number" min="0" step="500" placeholder="0" inputmode="decimal"></div></div>
+        <div class="field"><label for="owed">Still owed on trade-in</label><div class="money"><input id="owed" type="number" min="0" step="500" placeholder="0" inputmode="decimal"></div></div>
+      </div>
+      <p class="hint" id="tradeMsg"></p>
+    </details>
+
+    <div class="results">
+      <div class="stat"><small>Monthly payment</small><b id="pay">–</b><em id="payNote"></em></div>
+      <div class="stat"><small>Amount financed</small><b id="fin">–</b><em id="finNote"></em></div>
+      <div class="stat"><small>Total interest</small><b id="intr">–</b><em id="costNote"></em></div>
+    </div>
+    <div class="bar"><i id="bP" style="background:var(--needs)"></i><i id="bI" style="background:var(--wants)"></i></div>
+    <div class="legend"><span style="--c:var(--needs)">Amount financed</span><span style="--c:var(--wants)">Interest</span></div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Term</th><th>Monthly payment</th><th>Total interest</th><th>Total paid</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>Check the payment against your real budget</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) shows what you actually spend each month, so you know whether a new car payment fits before you sign.</p></div>
+    <a class="btn" data-product href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>How your car payment is calculated</h2>
+    <p>Two steps. First, the <b>amount financed</b>:</p>
+    <p><b>Price − trade-in value + sales tax + fees − down payment + amount still owed on the trade-in</b></p>
+    <p>Then the monthly payment uses the standard loan formula <b>M = P × r(1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)</b>, where P is the amount financed, r is the APR divided by 12 and n is the number of months.</p>
+    <p>With the default numbers above: a $35,000 car, 7% sales tax ($2,450), $800 in fees and $4,000 down means you finance $34,250. At 7.5% APR for 60 months, that is $686 a month and $6,928 in interest.</p>
+
+    <h2>Longer loans: lower payment, higher cost</h2>
+    <p>Same $34,250 at 7.5% APR. In practice, lenders often charge a higher rate for longer terms, which widens the gap.</p>
+    <table class="cmp">
+      <tr><th>Term</th><th>Monthly payment</th><th>Total interest</th></tr>
+      <tr><td>36 months</td><td>$1,065</td><td>$4,104</td></tr>
+      <tr><td>48 months</td><td>$828</td><td>$5,500</td></tr>
+      <tr><td>60 months</td><td>$686</td><td>$6,928</td></tr>
+      <tr><td>72 months</td><td>$592</td><td>$8,387</td></tr>
+      <tr><td>84 months</td><td>$525</td><td>$9,878</td></tr>
+    </table>
+    <p>The bigger risk with 72 and 84 month loans is not only interest. A new car typically loses a large share of its value in the first few years, so a long loan can leave you owing more than the car is worth. If you need to sell or trade it early, that gap has to be paid or rolled into the next loan.</p>
+
+    <h2>Trade-ins and negative equity</h2>
+    <p>If your trade-in is worth more than you owe, the difference works like extra down payment, and in most states it also lowers the sales tax. If you owe more than it is worth (negative equity, or being "upside down"), the shortfall is added to the new loan. The calculator shows that amount so it does not get buried in the paperwork.</p>
+
+    <h2>How much car can you afford?</h2>
+    <p>A popular guideline is the <b>20/4/10 rule</b>: at least 20% down, a loan of no more than 4 years, and total car costs (payment, insurance, fuel) under 10% of your gross monthly income. Few buyers meet all three today, but the further you are from them, the more the car will squeeze the rest of your budget.</p>
+    <ul>
+      <li>Get pre-approved by a bank or credit union before visiting the dealer, so you have a rate to compare.</li>
+      <li>Negotiate the price of the car, not the monthly payment.</li>
+      <li>Check the out-the-door price: tax, fees and add-ons all end up in the loan.</li>
+    </ul>
+
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How is a car payment calculated?</h3>
+      <p>Work out the amount financed (price + tax + fees − down payment − trade-in + anything still owed on the trade-in), then apply M = P × r(1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1) with r = APR ÷ 12 and n = months.</p>
+      <h3>Is a 72 or 84 month car loan a good idea?</h3>
+      <p>It lowers the payment but raises total interest, and you may owe more than the car is worth for years. On $34,250 at 7.5%, going from 60 to 84 months saves about $161 a month but adds about $2,950 in interest.</p>
+      <h3>How much car can I afford?</h3>
+      <p>The 20/4/10 rule is a common guide: 20% down, 4 years or less, and car costs under 10% of gross monthly income.</p>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+function payment(P, r, n) { return r > 0 ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n; }
+function calc() {
+  var price = Math.max(0, num("price")), down = Math.max(0, num("down")), trade = Math.max(0, num("trade")), owed = Math.max(0, num("owed"));
+  var r = Math.max(0, num("apr")) / 1200, n = Math.min(96, Math.max(1, Math.round(num("term") || 60)));
+  var taxAmt = Math.max(0, price - trade) * Math.max(0, num("tax")) / 100, fees = Math.max(0, num("fees"));
+  var P = Math.max(0, price - trade + owed + taxAmt + fees - down);
+  var neg = owed - trade;
+  tradeMsg.textContent = trade > 0 || owed > 0
+    ? (neg > 0 ? "Negative equity: you owe " + money(neg) + " more than the trade-in is worth. That amount is added to the new loan."
+               : "Trade-in equity of " + money(-neg) + " reduces the loan, and the trade-in value lowers the sales tax by " + money(Math.min(trade, price) * Math.max(0, num("tax")) / 100) + ".")
+    : "";
+  fin.textContent = money(P);
+  finNote.textContent = "incl. " + money(taxAmt) + " tax + " + money(fees) + " fees";
+  if (P <= 0) {
+    pay.textContent = money(0); payNote.textContent = "nothing to finance"; intr.textContent = money(0); costNote.textContent = "";
+    msg.textContent = ""; document.querySelector("#tbl tbody").innerHTML = ""; bP.style.width = "100%"; bI.style.width = "0"; return;
+  }
+  var m = payment(P, r, n), interest = m * n - P;
+  pay.textContent = money(m);
+  payNote.textContent = n + " months";
+  intr.textContent = money(interest);
+  costNote.textContent = "total of payments " + money(m * n);
+  bP.style.width = P / (P + interest) * 100 + "%"; bI.style.width = interest / (P + interest) * 100 + "%";
+  var dp = price > 0 ? (down + Math.max(0, trade - owed)) / price : 0;
+  msg.textContent = n > 60 && r > 0
+    ? (/^(8|11|18)/.test(String(n)) ? "An " : "A ") + n + "-month loan costs " + money(interest - (payment(P, r, 60) * 60 - P)) + " more in interest than 60 months. Watch for owing more than the car is worth in the early years."
+    : dp < 0.2 && price > 0 ? "Your down payment is " + Math.round(dp * 100) + "% of the price. Putting down 20% lowers the payment and helps avoid owing more than the car is worth."
+    : "";
+  var terms = [36, 48, 60, 72, 84];
+  if (terms.indexOf(n) < 0) { terms.push(n); terms.sort(function (a, b) { return a - b; }); }
+  document.querySelector("#tbl tbody").innerHTML = terms.map(function (t) {
+    var p = payment(P, r, t), b = t === n ? ["<b>", "</b>"] : ["", ""];
+    return "<tr><td>" + b[0] + t + " months" + b[1] + "</td><td>" + b[0] + money(p) + b[1] + "</td><td>" + b[0] + money(p * t - P) + b[1] + "</td><td>" + b[0] + money(p * t) + b[1] + "</td></tr>";
+  }).join("");
+}
+document.querySelectorAll("input").forEach(function (i) { i.addEventListener("input", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>
