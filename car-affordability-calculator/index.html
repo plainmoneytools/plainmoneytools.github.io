@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Affordability Calculator – How Much Car Can I Afford?</title>
+<meta name="description" content="Free car affordability calculator. See the car price that fits your income after insurance, gas, sales tax and fees, using the 20/4/10 rule.">
+<link rel="canonical" href="https://plainmoneytools.github.io/car-affordability-calculator/">
+<meta property="og:title" content="How Much Car Can I Afford?">
+<meta property="og:description" content="The car price that fits your income once insurance, gas, tax and fees are counted.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much car can I afford on a $70,000 salary?", "acceptedAnswer": {"@type": "Answer", "text": "About $16,809 if all car costs stay at 10% of income, or about $28,083 at 15%, assuming $5,000 down, a 7.5% loan for 48 months and $250 a month for insurance, gas and upkeep."}}, {"@type": "Question", "name": "What is the 20/4/10 rule?", "acceptedAnswer": {"@type": "Answer", "text": "20% down, a loan of 4 years or less, and total car costs of no more than 10% of income before tax."}}, {"@type": "Question", "name": "Should I include insurance and gas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. They can cost as much as the loan payment on a cheaper car, so leaving them out makes a car look more affordable than it is."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../mortgage-calculator/">Mortgage</a><a href="../auto-loan-calculator/">Auto loan</a><a href="../#all">All calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>How Much Car Can I Afford?</h1>
+  <p class="lede">Work backwards from your income to a car price that fits, with insurance, gas, sales tax and fees already counted.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="inc">Yearly income before tax</label><div class="money"><input id="inc" type="number" min="0" step="1000" value="70000" inputmode="decimal"></div></div>
+      <div class="field"><label for="share">Share of income for all car costs (%)</label><input class="pct" id="share" type="number" min="0" step="1" value="10" inputmode="decimal">
+        <div class="hint">10% is careful, 15% is common advice, 20% is a stretch.</div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="run">Insurance, gas and upkeep (monthly)</label><div class="money"><input id="run" type="number" min="0" step="10" value="250" inputmode="decimal"></div>
+        <div class="hint">Get an insurance quote for the car you want.</div></div>
+      <div class="field"><label for="down">Down payment + trade-in</label><div class="money"><input id="down" type="number" min="0" step="500" value="5000" inputmode="decimal"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="rate">Loan interest rate (%)</label><input class="pct" id="rate" type="number" min="0" step="0.25" value="7.5" inputmode="decimal"></div>
+      <div class="field"><label for="term">Loan term (months)</label><input class="pct" id="term" type="number" min="0" step="12" value="48" inputmode="decimal"></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="tax">Sales tax (%)</label><input class="pct" id="tax" type="number" min="0" step="0.25" value="7" inputmode="decimal"></div>
+      <div class="field"><label for="fees">Title, registration and dealer fees</label><div class="money"><input id="fees" type="number" min="0" step="50" value="800" inputmode="decimal"></div></div>
+    </div>
+    <div class="results">
+      <div class="stat"><small>Car price you can afford</small><b id="price">–</b><em id="priceNote"></em></div>
+      <div class="stat"><small>Monthly loan payment</small><b id="pay">–</b><em id="payNote"></em></div>
+      <div class="stat"><small>Total interest</small><b id="intr">–</b><em id="intrNote"></em></div>
+    </div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Share of income</th><th>Loan payment</th><th>Car price</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>See where a car payment fits</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) shows your income and every bill month by month, so you can check a car payment before you visit the dealer.</p></div>
+    <a class="btn" data-product="planner" href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>How the car price is worked out</h2>
+    <p>Most calculators stop at the loan payment. This one starts with what you can spend on the car in total and takes off the running costs first:</p>
+    <p><b>1.</b> Monthly income × your chosen share = total car budget.<br><b>2.</b> Minus insurance, gas and upkeep = loan payment you can afford.<br><b>3.</b> That payment at your rate and term = loan amount.<br><b>4.</b> Loan + down payment − fees, divided by (1 + sales tax) = car price.</p>
+    <p><b>Example:</b> on $70,000 a year, 10% is $583 a month. After $250 for insurance, gas and upkeep, $333 is left for the loan. At 7.5% for 48 months that supports a loan of about $13,786. With $5,000 down, 7% tax and $800 of fees, the car price is about <b>$16,809</b>.</p>
+
+    <h2>How much car can I afford by salary?</h2>
+    <table class="cmp">
+      <tr><th>Yearly income</th><th>10% of income</th><th>15% of income</th></tr>
+      <tr><td>$40,000</td><td>$7,146</td><td>$13,588</td></tr>
+      <tr><td>$50,000</td><td>$10,367</td><td>$18,420</td></tr>
+      <tr><td>$60,000</td><td>$13,588</td><td>$23,252</td></tr>
+      <tr><td>$70,000</td><td>$16,809</td><td>$28,083</td></tr>
+      <tr><td>$85,000</td><td>$21,641</td><td>$35,331</td></tr>
+      <tr><td>$100,000</td><td>$26,473</td><td>$42,578</td></tr>
+      <tr><td>$120,000</td><td>$32,915</td><td>$52,241</td></tr>
+    </table>
+    <p>Same assumptions as the example: $250 running costs, $5,000 down, 7.5% for 48 months, 7% tax, $800 fees.</p>
+
+    <h2>The 20/4/10 rule</h2>
+    <p>Put at least <b>20%</b> down, finance for no more than <b>4 years</b>, and keep all car costs within <b>10%</b> of your income before tax. It is strict, and with current car prices many buyers go above it. The point is to avoid owing more than the car is worth and to keep room for everything else.</p>
+
+    <h2>Ways to afford a better car</h2>
+    <p>A longer loan raises the price you can reach, but you pay more interest and stay in debt longer. A bigger down payment, a cheaper car to insure, or a better credit score all help without that cost. Get a loan quote from your bank or credit union before you go to the dealer.</p>
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How much car can I afford on a $70,000 salary?</h3>
+      <p>About $16,809 if all car costs stay at 10% of income, or about $28,083 at 15%, assuming $5,000 down, a 7.5% loan for 48 months and $250 a month for insurance, gas and upkeep.</p>
+      <h3>What is the 20/4/10 rule?</h3>
+      <p>20% down, a loan of 4 years or less, and total car costs of no more than 10% of income before tax.</p>
+      <h3>Should I include insurance and gas?</h3>
+      <p>Yes. They can cost as much as the loan payment on a cheaper car, so leaving them out makes a car look more affordable than it is.</p>
+    </div>
+  </section>
+
+  <!--related--><section class="related"><h2>Related calculators</h2><div class="tools"><a href="../mortgage-calculator/"><div class="card"><h3>Mortgage Calculator</h3><p>Your full monthly house payment with tax, insurance and PMI, total interest, and what extra payments save.</p></div></a><a href="../auto-loan-calculator/"><div class="card"><h3>Auto Loan Calculator</h3><p>Your monthly car payment with tax, fees and trade-in, and how 36 to 84 month loans compare.</p></div></a><a href="../house-affordability-calculator/"><div class="card"><h3>House Affordability Calculator</h3><p>How much house you can afford on your income under the 28/36 rule, with taxes, insurance and PMI.</p></div></a><a href="../rent-affordability-calculator/"><div class="card"><h3>Rent Affordability Calculator</h3><p>How much rent fits your income, debts and utilities, and what landlords allow with the 3x rule.</p></div></a></div></section><!--/related-->
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+
+function el(id) { return document.getElementById(id); }
+function calc() {
+  var m = Math.max(0, num("inc")) / 12, s = Math.min(100, Math.max(0, num("share"))), R = Math.max(0, num("run")), D = Math.max(0, num("down"));
+  var r = Math.max(0, num("rate")) / 1200, n = Math.min(120, Math.max(1, Math.round(num("term") || 48))), t = Math.max(0, num("tax")) / 100, F = Math.max(0, num("fees"));
+  function at(share) { var p = Math.max(0, m * share / 100 - R), L = r > 0 ? p * (1 - Math.pow(1 + r, -n)) / r : p * n; return { p: p, L: L, x: Math.max(0, (L + D - F) / (1 + t)) }; }
+  var c = at(s);
+  el("price").textContent = money(c.x); el("priceNote").textContent = "before tax and fees";
+  el("pay").textContent = money(c.p); el("payNote").textContent = n + " months, loan of " + money(c.L);
+  el("intr").textContent = money(c.p * n - c.L); el("intrNote").textContent = "over the loan";
+  var g = [];
+  if (m <= 0) g.push("Enter your income to see a result.");
+  else if (c.p <= 0) g.push("Insurance, gas and upkeep already use this share of your income, so there is no room for a loan payment. The price shown is what your down payment covers in cash.");
+  else {
+    if (c.x > 0 && D < c.x * 0.2) g.push("Your down payment is " + (D / c.x * 100).toFixed(0) + "% of the price. 20% would be " + money(c.x * 0.2) + ".");
+    if (n > 48) g.push("The 20/4/10 rule suggests 48 months or less.");
+    if (!g.length) g.push("Down payment and loan term are within the 20/4/10 rule.");
+  }
+  el("msg").textContent = g.join(" ");
+  var S = [10, 15, 20]; if (S.indexOf(s) < 0) { S.push(s); S.sort(function (a, b) { return a - b; }); }
+  document.querySelector("#tbl tbody").innerHTML = S.map(function (q) { var k = at(q), b = q === s ? ["<b>", "</b>"] : ["", ""];
+    return "<tr><td>" + b[0] + q + "%" + b[1] + "</td><td>" + b[0] + money(k.p) + b[1] + "</td><td>" + b[0] + money(k.x) + b[1] + "</td></tr>"; }).join("");
+}
+document.querySelectorAll("input,select").forEach(function (i) { i.addEventListener("input", calc); i.addEventListener("change", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>

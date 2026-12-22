@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent Affordability Calculator – How Much Rent Can I Afford?</title>
+<meta name="description" content="Free rent calculator. Enter your income, debts and utilities to see how much rent you can afford with the 30% rule, and what landlords allow with the 3x rent rule.">
+<link rel="canonical" href="https://plainmoneytools.github.io/rent-affordability-calculator/">
+<meta property="og:title" content="How Much Rent Can I Afford?">
+<meta property="og:description" content="Find a rent that fits your income, debts and utilities.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much rent can I afford on $60,000 a year?", "acceptedAnswer": {"@type": "Answer", "text": "About $1,500 a month under the 30% rule, including utilities. A landlord using the 3x rule could approve up to about $1,667."}}, {"@type": "Question", "name": "Is the 30% rule based on gross or net income?", "acceptedAnswer": {"@type": "Answer", "text": "Gross income, before tax. If a large part of your pay goes to tax, debt or retirement savings, aim for less than 30%."}}, {"@type": "Question", "name": "Does the 30% include utilities?", "acceptedAnswer": {"@type": "Answer", "text": "It is safer to include them. This calculator counts rent plus the utilities you pay yourself."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../mortgage-calculator/">Mortgage</a><a href="../auto-loan-calculator/">Auto loan</a><a href="../#all">All calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>How Much Rent Can I Afford?</h1>
+  <p class="lede">Enter your income, debts and utilities to find a rent that fits, and see the most a typical landlord would approve.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="inc">Yearly income before tax</label><div class="money"><input id="inc" type="number" min="0" step="1000" value="60000" inputmode="decimal"></div>
+        <div class="hint">Add everyone on the lease.</div></div>
+      <div class="field"><label for="debt">Monthly debt payments</label><div class="money"><input id="debt" type="number" min="0" step="25" value="300" inputmode="decimal"></div>
+        <div class="hint">Car, student loans, credit card minimums.</div></div>
+    </div>
+      <div class="field"><label for="util">Utilities not included in rent (monthly)</label><div class="money"><input id="util" type="number" min="0" step="10" value="150" inputmode="decimal"></div></div>
+    <div class="results">
+      <div class="stat"><small>Suggested max rent</small><b id="rent">–</b><em id="rentNote"></em></div>
+      <div class="stat"><small>30% rule</small><b id="r30">–</b><em id="r30Note"></em></div>
+      <div class="stat"><small>3x rent limit</small><b id="r3x">–</b><em id="r3xNote"></em></div>
+    </div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Share of income</th><th>Rent + utilities</th><th>Rent only</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>Test the rent against your real spending</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) lays out your income and every bill month by month, so you can check a new rent before you sign the lease.</p></div>
+    <a class="btn" data-product="planner" href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>How this calculator works</h2>
+    <p>It takes the lower of two limits, then subtracts the utilities you pay yourself:</p>
+    <p><b>1. Housing:</b> rent plus utilities up to 30% of income before tax.<br><b>2. Housing plus debt:</b> rent, utilities and debt payments together up to 36% of income before tax.</p>
+    <p><b>Example:</b> $60,000 a year is $5,000 a month. 30% is $1,500. 36% is $1,800, minus $300 of debt payments is also $1,500. Take off $150 for utilities and the suggested maximum rent is <b>$1,350</b>.</p>
+
+    <h2>How much rent can I afford by salary?</h2>
+    <table class="cmp">
+      <tr><th>Yearly income</th><th>30% rule</th><th>3x rent limit</th></tr>
+      <tr><td>$30,000</td><td>$750</td><td>$833</td></tr>
+      <tr><td>$40,000</td><td>$1,000</td><td>$1,111</td></tr>
+      <tr><td>$50,000</td><td>$1,250</td><td>$1,389</td></tr>
+      <tr><td>$60,000</td><td>$1,500</td><td>$1,667</td></tr>
+      <tr><td>$75,000</td><td>$1,875</td><td>$2,083</td></tr>
+      <tr><td>$100,000</td><td>$2,500</td><td>$2,778</td></tr>
+      <tr><td>$120,000</td><td>$3,000</td><td>$3,333</td></tr>
+    </table>
+    <p>Monthly amounts, before subtracting utilities or debts.</p>
+
+    <h2>The 3x rent rule and the 40x rule</h2>
+    <p>Many landlords ask for a monthly income of at least 3 times the rent. Some, especially in New York City, ask for a yearly income of 40 times the monthly rent, which works out the same as the 30% rule. These rules decide whether you get approved. They do not know about your debts or savings goals, so treat them as a ceiling, not a target.</p>
+
+    <h2>If rents near you are higher than this</h2>
+    <p>In expensive cities 30% is often not realistic. If you go above it, lower something else on purpose: share the place, pick a home with utilities included, or live where you can skip a car. Also keep cash for move-in costs, which often include the first month and a security deposit.</p>
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How much rent can I afford on $60,000 a year?</h3>
+      <p>About $1,500 a month under the 30% rule, including utilities. A landlord using the 3x rule could approve up to about $1,667.</p>
+      <h3>Is the 30% rule based on gross or net income?</h3>
+      <p>Gross income, before tax. If a large part of your pay goes to tax, debt or retirement savings, aim for less than 30%.</p>
+      <h3>Does the 30% include utilities?</h3>
+      <p>It is safer to include them. This calculator counts rent plus the utilities you pay yourself.</p>
+    </div>
+  </section>
+
+  <!--related--><section class="related"><h2>Related calculators</h2><div class="tools"><a href="../mortgage-calculator/"><div class="card"><h3>Mortgage Calculator</h3><p>Your full monthly house payment with tax, insurance and PMI, total interest, and what extra payments save.</p></div></a><a href="../auto-loan-calculator/"><div class="card"><h3>Auto Loan Calculator</h3><p>Your monthly car payment with tax, fees and trade-in, and how 36 to 84 month loans compare.</p></div></a><a href="../house-affordability-calculator/"><div class="card"><h3>House Affordability Calculator</h3><p>How much house you can afford on your income under the 28/36 rule, with taxes, insurance and PMI.</p></div></a><a href="../car-affordability-calculator/"><div class="card"><h3>Car Affordability Calculator</h3><p>The car price that fits your income once insurance, gas, tax and fees are counted.</p></div></a></div></section><!--/related-->
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+
+function el(id) { return document.getElementById(id); }
+function calc() {
+  var m = Math.max(0, num("inc")) / 12, D = Math.max(0, num("debt")), U = Math.max(0, num("util"));
+  var a = m * 0.30, b = m * 0.36 - D, best = Math.max(0, Math.min(a, b) - U);
+  el("rent").textContent = money(best); el("rentNote").textContent = "a month, plus " + money(U) + " utilities";
+  el("r30").textContent = money(a); el("r30Note").textContent = "rent and utilities";
+  el("r3x").textContent = money(m / 3); el("r3xNote").textContent = "most a 3x landlord approves";
+  el("msg").textContent = m <= 0 ? "Enter your income to see a result." : best <= 0 ? "Your debt payments and utilities already use up the recommended share of your income. Lowering debt first would give you room for rent." : b < a - 0.005 ? "Your debt payments lower the suggested rent by " + money(Math.min(a - U, a - b)) + " a month." : "Your debt payments are within the 36% limit, so the 30% rule sets your rent.";
+  document.querySelector("#tbl tbody").innerHTML = [[25, "25% (more room to save)"], [30, "30% (standard)"], [35, "35% (tight)"], [40, "40% (stretched)"]].map(function (r) {
+    var t = m * r[0] / 100; return "<tr><td>" + r[1] + "</td><td>" + money(t) + "</td><td>" + money(Math.max(0, t - U)) + "</td></tr>"; }).join("");
+}
+document.querySelectorAll("input,select").forEach(function (i) { i.addEventListener("input", calc); i.addEventListener("change", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>
