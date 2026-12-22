@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personal Loan Calculator – Monthly Payment, Interest &amp; Real APR with Fees</title>
+<meta name="description" content="Free personal loan calculator. See your monthly payment, total interest and the real cost including the origination fee, and compare 24 to 72 month terms.">
+<link rel="canonical" href="https://plainmoneytools.github.io/personal-loan-calculator/">
+<meta property="og:title" content="Personal Loan Calculator">
+<meta property="og:description" content="Monthly payment, total interest and the real APR including fees.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is a personal loan payment calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Use M = P × r(1+r)^n ÷ ((1+r)^n − 1), with P the loan amount, r the APR divided by 12 and n the number of months. $15,000 at 12% for 36 months is $498.21 a month."}}, {"@type": "Question", "name": "What is an origination fee?", "acceptedAnswer": {"@type": "Answer", "text": "A one-time charge, often 0% to 10% of the loan, usually taken out of the money you receive. It raises the real cost of borrowing above the quoted interest rate."}}, {"@type": "Question", "name": "Is it better to choose a shorter loan term?", "acceptedAnswer": {"@type": "Answer", "text": "A shorter term has a higher payment but much less interest. On $15,000 at 12%, 24 months costs $1,946 in interest versus $5,020 over 60 months."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Plain<span>Money</span>Tools</a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../mortgage-calculator/">Mortgage</a><a href="../auto-loan-calculator/">Auto loan</a><a href="../#all">All calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Personal Loan Calculator</h1>
+  <p class="lede">Find your monthly payment and total interest, and see what the loan really costs once the origination fee is included, so you can compare offers fairly.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="amt">Loan amount</label><div class="money"><input id="amt" type="number" min="0" step="500" value="15000" inputmode="decimal"></div></div>
+      <div class="field"><label for="apr">Interest rate (APR %)</label><input class="pct" id="apr" type="number" min="0" step="0.25" value="12" inputmode="decimal">
+        <div class="hint">The rate on your loan offer.</div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="term">Loan term (months)</label><input class="pct" id="term" type="number" min="0" step="12" value="36" inputmode="decimal">
+        <div class="hint">Personal loans usually run 12 to 84 months.</div></div>
+      <div class="field"><label for="fee">Origination fee (%)</label><input class="pct" id="fee" type="number" min="0" step="0.5" value="5" inputmode="decimal">
+        <div class="hint">Many lenders take 0% to 10% out of the loan before you get it.</div></div>
+    </div>
+    <div class="results">
+      <div class="stat"><small>Monthly payment</small><b id="pay">–</b><em id="payNote"></em></div>
+      <div class="stat"><small>Total interest</small><b id="intr">–</b><em id="intrNote"></em></div>
+      <div class="stat"><small>Real cost (APR incl. fee)</small><b id="eff">–</b><em id="effNote"></em></div>
+    </div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Term</th><th>Monthly payment</th><th>Total interest</th><th>Interest + fee</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>Plan the payment before you borrow</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) shows what you spend each month, so you can check a new loan payment fits before you sign.</p></div>
+    <a class="btn" data-product="planner" href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>How a personal loan payment is calculated</h2>
+    <p>Personal loans are fixed-rate installment loans, so the payment uses the standard formula <b>M = P × r(1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)</b>, where P is the loan amount, r is the APR divided by 12 and n is the number of months.</p>
+    <p><b>Example:</b> $15,000 at 12% APR for 36 months costs <b>$498.21 a month</b> and $2,936 in interest.</p>
+
+    <h2>Watch the origination fee</h2>
+    <p>Many lenders charge an origination fee and subtract it from the money you receive. With a 5% fee on $15,000, you get $14,250 but still repay the full $15,000 plus interest. That makes the real cost higher than the quoted rate: in the example above, the 12% loan effectively costs about <b>15.6% a year</b>. The calculator works out this effective rate so you can compare a no-fee loan with a lower-rate loan that has a fee.</p>
+    <p>If you need a specific amount in hand, borrow enough to cover the fee: to receive $15,000 with a 5% fee you would need a loan of about $15,790.</p>
+
+    <h2>Shorter term or lower payment?</h2>
+    <p>Same $15,000 at 12% APR:</p>
+    <table class="cmp">
+      <tr><th>Term</th><th>Per month</th><th>Total interest</th></tr>
+      <tr><td>24 months</td><td>$706</td><td>$1,946</td></tr>
+      <tr><td>36 months</td><td>$498</td><td>$2,936</td></tr>
+      <tr><td>48 months</td><td>$395</td><td>$3,960</td></tr>
+      <tr><td>60 months</td><td>$334</td><td>$5,020</td></tr>
+    </table>
+    <p>Choose the shortest term whose payment still fits your budget comfortably. Most personal loans have no prepayment penalty, so you can also take a longer term and pay extra when you can, but check your loan terms first.</p>
+
+    <h2>Using a personal loan to consolidate debt</h2>
+    <p>A personal loan at 12% can replace credit card balances at 20% to 30%, cutting interest and giving you a fixed payoff date. It only works if the cards stay paid off. Compare the total cost here with your current plan in the debt payoff calculator before you apply.</p>
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How is a personal loan payment calculated?</h3>
+      <p>Use M = P × r(1+r)^n ÷ ((1+r)^n − 1), with P the loan amount, r the APR divided by 12 and n the number of months. $15,000 at 12% for 36 months is $498.21 a month.</p>
+      <h3>What is an origination fee?</h3>
+      <p>A one-time charge, often 0% to 10% of the loan, usually taken out of the money you receive. It raises the real cost of borrowing above the quoted interest rate.</p>
+      <h3>Is it better to choose a shorter loan term?</h3>
+      <p>A shorter term has a higher payment but much less interest. On $15,000 at 12%, 24 months costs $1,946 in interest versus $5,020 over 60 months.</p>
+    </div>
+  </section>
+
+  <!--related--><section class="related"><h2>Related calculators</h2><div class="tools"><a href="../debt-payoff-calculator/"><div class="card"><h3>Debt Payoff Calculator</h3><p>Compare the snowball and avalanche methods: your debt-free date, total interest and which debt to pay first.</p></div></a><a href="../credit-card-payoff-calculator/"><div class="card"><h3>Credit Card Payoff Calculator</h3><p>How long to pay off your card, the total interest, and what paying only the minimum really costs.</p></div></a><a href="../50-30-20-budget-calculator/"><div class="card"><h3>50/30/20 Budget Calculator</h3><p>Split your take-home pay into needs, wants and savings, and compare with what you spend now.</p></div></a><a href="../savings-rate-calculator/"><div class="card"><h3>Savings Rate Calculator</h3><p>See what percentage of your income you save and how that changes your timeline to financial independence.</p></div></a></div></section><!--/related-->
+
+  <footer>© <span id="year"></span> PlainMoneyTools · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.</footer>
+</main>
+
+<script>
+
+function factor(r, n) { return r > 0 ? r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : 1 / n; }
+function effApr(pay, n, net) {        // yearly rate at which the payments are worth exactly what you received
+  if (net <= 0) return NaN; var lo = 0, hi = 3;
+  for (var i = 0; i < 100; i++) { var mid = (lo + hi) / 2; if (pay / factor(mid / 12, n) > net) lo = mid; else hi = mid; }
+  return (lo + hi) / 2 * 100;
+}
+function calc() {
+  var P = Math.max(0, num("amt")), apr = Math.max(0, num("apr")), n = Math.min(120, Math.max(1, Math.round(num("term") || 36))), fee = Math.min(50, Math.max(0, num("fee")));
+  if (P <= 0) { ["pay", "intr", "eff"].forEach(function (k) { document.getElementById(k).textContent = "–"; }); payNote.textContent = intrNote.textContent = effNote.textContent = msg.textContent = ""; document.querySelector("#tbl tbody").innerHTML = ""; return; }
+  var m = P * factor(apr / 1200, n), interest = m * n - P, feeAmt = P * fee / 100, e = effApr(m, n, P - feeAmt);
+  pay.textContent = "$" + m.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  payNote.textContent = n + " payments";
+  intr.textContent = money(interest);
+  intrNote.textContent = "total repaid " + money(m * n);
+  eff.textContent = isFinite(e) ? e.toFixed(2) + "%" : "–";
+  effNote.textContent = fee > 0 ? "you receive " + money(P - feeAmt) + " after a " + money(feeAmt) + " fee" : "no fee, same as the APR";
+  msg.textContent = fee > 0 ? "The fee plus interest makes this loan cost " + money(interest + feeAmt) + ". To receive " + money(P) + " in hand you would need to borrow about " + money(P / (1 - fee / 100)) + "." : "";
+  var terms = [24, 36, 48, 60, 72]; if (terms.indexOf(n) < 0) { terms.push(n); terms.sort(function (a, b) { return a - b; }); }
+  document.querySelector("#tbl tbody").innerHTML = terms.map(function (t) {
+    var p = P * factor(apr / 1200, t), b = t === n ? ["<b>", "</b>"] : ["", ""];
+    return "<tr><td>" + b[0] + t + " months" + b[1] + "</td><td>" + b[0] + money(p) + b[1] + "</td><td>" + b[0] + money(p * t - P) + b[1] + "</td><td>" + b[0] + money(p * t - P + feeAmt) + b[1] + "</td></tr>";
+  }).join("");
+}
+document.querySelectorAll("input,select").forEach(function (i) { i.addEventListener("input", calc); i.addEventListener("change", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+</body>
+</html>
