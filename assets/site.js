@@ -2,6 +2,7 @@
 // Leave a link empty ("") and its buttons show "Coming soon" instead.
 window.PRODUCT_URL = "https://payhip.com/b/Qpz8r";   // 2027 Personal Budget Planner
 window.ANALYZER_URL = "https://payhip.com/b/DzHg0";  // Rental Property Analyzer
+window.DEBT_URL = "https://payhip.com/b/hof9M";      // Debt Payoff Planner
 // =======================================================================
 
 function showToolToast(message) {
@@ -16,7 +17,8 @@ function showToolToast(message) {
 document.addEventListener("DOMContentLoaded", function () {
   var products = {
     planner: { url: window.PRODUCT_URL, name: "The 2027 Budget Planner" },
-    analyzer: { url: window.ANALYZER_URL, name: "The Rental Property Analyzer" }
+    analyzer: { url: window.ANALYZER_URL, name: "The Rental Property Analyzer" },
+    debt: { url: window.DEBT_URL, name: "The Debt Payoff Planner" }
   };
   document.querySelectorAll("[data-product]").forEach(function (a) {
     var p = products[a.getAttribute("data-product") || "planner"] || products.planner;
