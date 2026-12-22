@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mortgage Payoff Calculator – Pay Off Your Mortgage Early</title>
+<meta name="description" content="Free mortgage payoff calculator. See how extra monthly or one-time payments shorten your mortgage, how much interest you save, and what it takes to finish by your target year.">
+<link rel="canonical" href="https://money.shopphotokit.net/mortgage-payoff-calculator/">
+<meta property="og:title" content="Mortgage Payoff Calculator">
+<meta property="og:description" content="How extra payments shorten your mortgage, and what it takes to finish by your target year.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can I pay off my mortgage in 15 years instead of 25?", "acceptedAnswer": {"@type": "Answer", "text": "On a $280,000 balance at 6.5% with a $1,891 payment, you would need to add about $548 a month. Enter your own loan and a goal above."}}, {"@type": "Question", "name": "Does one extra mortgage payment a year help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It typically cuts several years off a 30-year loan when you start early. To test it, divide your payment by 12 and enter the result as the monthly extra."}}, {"@type": "Question", "name": "Is it better to pay extra monthly or in one lump sum?", "acceptedAnswer": {"@type": "Answer", "text": "For the same total, money paid earlier saves more. If you have the cash now, a lump sum wins. If not, steady monthly extras work well."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Dollar<span>Worksheet</span></a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../mortgage-calculator/">Mortgage</a><a href="../auto-loan-calculator/">Auto loan</a><a href="../#all">All calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Mortgage Payoff Calculator</h1>
+  <p class="lede">Already have a mortgage? See how much sooner extra payments end it, how much interest they save, and the extra you need to be done by a certain year.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="bal">Mortgage balance left</label><div class="money"><input id="bal" type="number" min="0" step="1000" value="280000" inputmode="decimal"></div></div>
+      <div class="field"><label for="rate">Interest rate (%)</label><input class="pct" id="rate" type="number" min="0" step="0.125" value="6.5" inputmode="decimal"></div>
+    </div>
+      <div class="field"><label for="pi">Current monthly payment (principal &amp; interest)</label><div class="money"><input id="pi" type="number" min="0" step="10" value="1891" inputmode="decimal"></div>
+        <div class="hint">Leave out property tax and insurance. Your statement shows the split.</div></div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="extra">Extra each month</label><div class="money"><input id="extra" type="number" min="0" step="25" value="300" inputmode="decimal"></div></div>
+      <div class="field"><label for="lump">One-time extra payment now</label><div class="money"><input id="lump" type="number" min="0" step="500" value="0" inputmode="decimal"></div></div>
+    </div>
+      <div class="field"><label for="goal">Or: I want to be done in (years)</label><input class="pct" id="goal" type="number" min="0" step="1" value="15" inputmode="decimal"></div>
+    <div class="results">
+      <div class="stat"><small>Mortgage-free in</small><b id="when">–</b><em id="whenNote"></em></div>
+      <div class="stat"><small>Interest saved</small><b id="saved">–</b><em id="savedNote"></em></div>
+      <div class="stat"><small>Extra needed for your goal</small><b id="need">–</b><em id="needNote"></em></div>
+    </div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Extra a month</th><th>Paid off in</th><th>Interest saved</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>Find the extra money</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) shows what is left over each month, so you know how much extra you can really send to your mortgage.</p></div>
+    <a class="btn" data-product="planner" href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>How extra payments work</h2>
+    <p>Your regular payment covers the month's interest first, and the rest reduces what you owe. An extra payment skips the interest part and goes fully to the balance. Every later month then charges interest on a smaller amount.</p>
+    <p><b>Example:</b> you owe $280,000 at 6.5% and pay $1,891 a month. Without extra payments you are done in 25 years and pay $286,986 more in interest. Adding $300 a month ends the loan in <b>18 years 3 months</b> and saves <b>$89,046</b>.</p>
+
+    <h2>What different amounts do</h2>
+    <table class="cmp">
+      <tr><th>Extra a month</th><th>Paid off in</th><th>Interest saved</th></tr>
+      <tr><td>$100</td><td>22 years 2 months</td><td>$38,286</td></tr>
+      <tr><td>$200</td><td>20 years</td><td>$66,811</td></tr>
+      <tr><td>$300</td><td>18 years 3 months</td><td>$89,046</td></tr>
+      <tr><td>$500</td><td>15 years 7 months</td><td>$121,717</td></tr>
+      <tr><td>$1,000</td><td>11 years 6 months</td><td>$169,015</td></tr>
+    </table>
+    <p>Same loan as the example.</p>
+
+    <h2>Three ways to pay extra</h2>
+    <ul>
+      <li><b>A fixed amount each month.</b> The easiest to automate.</li>
+      <li><b>One extra payment a year.</b> Divide your payment by 12 and add that to each month. Biweekly plans do the same thing, so there is no need to pay a company to set one up.</li>
+      <li><b>A lump sum</b> from a bonus or tax refund. The earlier in the loan, the more it saves.</li>
+    </ul>
+    <p>Tell your servicer the extra money is for <b>principal</b>, then check the next statement. Some servicers otherwise hold it for your next payment.</p>
+
+    <h2>When to do something else first</h2>
+    <p>Money sent to a mortgage is hard to get back. It is usually better to first pay off credit cards, keep an emergency fund, and take any employer match on retirement savings. If your mortgage rate is lower than what a savings account pays after tax, saving may also win. Check your loan for a prepayment penalty as well, although many mortgages do not have one.</p>
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How can I pay off my mortgage in 15 years instead of 25?</h3>
+      <p>On a $280,000 balance at 6.5% with a $1,891 payment, you would need to add about $548 a month. Enter your own loan and a goal above.</p>
+      <h3>Does one extra mortgage payment a year help?</h3>
+      <p>Yes. It typically cuts several years off a 30-year loan when you start early. To test it, divide your payment by 12 and enter the result as the monthly extra.</p>
+      <h3>Is it better to pay extra monthly or in one lump sum?</h3>
+      <p>For the same total, money paid earlier saves more. If you have the cash now, a lump sum wins. If not, steady monthly extras work well.</p>
+    </div>
+  </section>
+
+  <!--related--><section class="related"><h2>Related calculators</h2><div class="tools"><a href="../mortgage-calculator/"><div class="card"><h3>Mortgage Calculator</h3><p>Your full monthly house payment with tax, insurance and PMI, total interest, and what extra payments save.</p></div></a><a href="../auto-loan-calculator/"><div class="card"><h3>Auto Loan Calculator</h3><p>Your monthly car payment with tax, fees and trade-in, and how 36 to 84 month loans compare.</p></div></a><a href="../house-affordability-calculator/"><div class="card"><h3>House Affordability Calculator</h3><p>How much house you can afford on your income under the 28/36 rule, with taxes, insurance and PMI.</p></div></a><a href="../rent-affordability-calculator/"><div class="card"><h3>Rent Affordability Calculator</h3><p>How much rent fits your income, debts and utilities, and what landlords allow with the 3x rule.</p></div></a></div></section><!--/related-->
+
+  <footer>© <span id="year"></span> DollarWorksheet · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.<!--legal--><br><a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a><!--/legal--></footer>
+</main>
+
+<script>
+
+function el(id) { return document.getElementById(id); }
+function put(id, v, n) { el(id).textContent = v; el(id + "Note").textContent = n; }
+function pmt(P, r, n) { return r > 0 ? P * r / (1 - Math.pow(1 + r, -n)) : P / n; }
+function ym(n) { var y = Math.floor(n / 12), m = n % 12; return ((y ? y + (y === 1 ? " year" : " years") : "") + (m || !y ? (y ? " " : "") + m + (m === 1 ? " month" : " months") : "")); }
+function pay(P, r, q) { var b = P, i = 0, n = 0; while (b > 0.005 && n < 1200) { var x = b * r; if (q <= x + 1e-9) return null; i += x; b = Math.max(0, b + x - q); n++; } return { n: n, i: i }; }
+function rows(a) { document.querySelector("#tbl tbody").innerHTML = a.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join(""); }
+function calc() {
+  var P = Math.max(0, num("bal")), r = Math.max(0, num("rate")) / 1200, q = Math.max(0, num("pi")), x = Math.max(0, num("extra")), S = Math.min(P, Math.max(0, num("lump"))), G = Math.max(1, Math.round(num("goal") * 12));
+  var base = pay(P, r, q), fast = pay(P - S, r, q + x), nd = pmt(P - S, r, G) - q;
+  if (P <= 0) { put("when", "–", ""); put("saved", "–", ""); put("need", "–", ""); el("msg").textContent = "Enter your balance to see a result."; rows([]); return; }
+  put("need", nd > 0 ? money(Math.ceil(nd)) : "$0", nd > 0 ? "a month, to finish in " + ym(G) : "you already finish by then");
+  if (!base) { put("when", fast ? ym(fast.n) : "Never", fast ? "with the extra" : ""); put("saved", "–", ""); el("msg").textContent = "Your regular payment does not cover the monthly interest of " + money(P * r) + ". Check that you entered principal and interest."; rows([]); return; }
+  put("when", ym(fast.n), base.n > fast.n ? ym(base.n - fast.n) + " sooner" : "no change");
+  put("saved", money(base.i - fast.i), money(fast.i) + " instead of " + money(base.i));
+  el("msg").textContent = base.n >= 600 ? "At your current payment this loan takes " + ym(base.n) + ". Check the payment amount." : "";
+  var E = [100, 200, 300, 500, 1000]; if (x > 0 && E.indexOf(x) < 0) { E.push(x); E.sort(function (a, b) { return a - b; }); }
+  rows(E.map(function (e) { var f = pay(P - S, r, q + e), o = e === x ? ["<b>", "</b>"] : ["", ""]; return [money(e), ym(f.n), money(base.i - f.i)].map(function (c) { return o[0] + c + o[1]; }); }));
+}
+document.querySelectorAll("input,select").forEach(function (i) { i.addEventListener("input", calc); i.addEventListener("change", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "983fd4e9a6734e35bb16f45f52af0f7a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mortgage Refinance Calculator – Break-Even & Real Savings</title>
+<meta name="description" content="Free mortgage refinance calculator. See your new payment, how many months until closing costs pay for themselves, and what you really save by the time you move or sell.">
+<link rel="canonical" href="https://money.shopphotokit.net/mortgage-refinance-calculator/">
+<meta property="og:title" content="Mortgage Refinance Calculator">
+<meta property="og:description" content="Your new payment, your break-even month, and what you really save.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate the break-even point on a refinance?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the closing costs by the amount your monthly payment goes down. $6,000 of costs and $200 of monthly savings means 30 months."}}, {"@type": "Question", "name": "Is it worth refinancing for 1%?", "acceptedAnswer": {"@type": "Answer", "text": "It can be, if you stay long enough to pass the break-even point. The larger your balance, the faster a 1% cut pays for itself. Enter your own numbers above to check."}}, {"@type": "Question", "name": "Does refinancing restart my loan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A new 30-year loan starts a new 30-year schedule. You can choose a shorter term or keep paying your old amount to avoid adding years."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Dollar<span>Worksheet</span></a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../mortgage-calculator/">Mortgage</a><a href="../auto-loan-calculator/">Auto loan</a><a href="../#all">All calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Mortgage Refinance Calculator</h1>
+  <p class="lede">Should you refinance? Compare your current mortgage with a new one: the payment, the break-even point, and what you gain or lose by the time you leave.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">Your current loan</h2>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="bal">Balance left</label><div class="money"><input id="bal" type="number" min="0" step="1000" value="300000" inputmode="decimal"></div></div>
+      <div class="field"><label for="r0">Interest rate (%)</label><input class="pct" id="r0" type="number" min="0" step="0.125" value="7.25" inputmode="decimal"></div>
+    </div>
+      <div class="field"><label for="y0">Years left</label><input class="pct" id="y0" type="number" min="0" step="1" value="27" inputmode="decimal"></div>
+    <h2>The new loan</h2>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="r1">New interest rate (%)</label><input class="pct" id="r1" type="number" min="0" step="0.125" value="6.25" inputmode="decimal"></div>
+      <div class="field"><label for="y1">New term (years)</label><input class="pct" id="y1" type="number" min="0" step="5" value="30" inputmode="decimal"></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="cost">Closing costs</label><div class="money"><input id="cost" type="number" min="0" step="250" value="6000" inputmode="decimal"></div>
+        <div class="hint">On your Loan Estimate. Often 2% to 5% of the loan.</div></div>
+      <div class="field"><label for="stay">Years you expect to keep this loan</label><input class="pct" id="stay" type="number" min="0" step="1" value="7" inputmode="decimal"></div>
+    </div>
+      <div class="field"><label for="roll">How will you pay the closing costs?</label><select id="roll"><option value="0" selected>Pay in cash</option><option value="1">Add them to the new loan</option></select></div>
+    <div class="results">
+      <div class="stat"><small>Monthly payment change</small><b id="chg">–</b><em id="chgNote"></em></div>
+      <div class="stat"><small>Break-even</small><b id="be">–</b><em id="beNote"></em></div>
+      <div class="stat"><small>Net result when you leave</small><b id="net">–</b><em id="netNote"></em></div>
+    </div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+
+    <table class="cmp" id="tbl">
+      <thead><tr><th></th><th>Current loan</th><th>New loan</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>Put the savings to work</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) helps you give the money you free up each month a job, instead of letting it disappear.</p></div>
+    <a class="btn" data-product="planner" href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>How to work out the break-even point</h2>
+    <p><b>Break-even months = closing costs ÷ monthly payment savings</b></p>
+    <p><b>Example:</b> you owe $300,000 at 7.25% with 27 years left, so principal and interest is $2,113 a month. A new 30-year loan at 6.25% costs $1,847, which saves $265 a month. With $6,000 of closing costs, you break even after about <b>23 months</b>. If you sell before then, the refinance cost you money.</p>
+
+    <h2>Why break-even is not the whole story</h2>
+    <p>Part of a lower payment often comes from starting over with a longer term, not from the better rate. You then owe more later. In the example, after 7 years you would still owe $270,101 on the new loan and $267,288 on the old one. This calculator counts that difference: the net result after 7 years is about <b>$13,484</b>, not the $16,296 you get from payment savings minus costs.</p>
+    <p>To see the effect of the rate alone, set the new term to the years you have left. In the example that gives a payment of $1,919 for 27 years.</p>
+
+    <h2>When refinancing tends to make sense</h2>
+    <ul>
+      <li>You will keep the home and the loan well past the break-even point.</li>
+      <li>The new rate is clearly lower, or you are moving from an adjustable to a fixed rate you can plan around.</li>
+      <li>You can drop mortgage insurance because you now own enough of the home.</li>
+    </ul>
+
+    <h2>Before you sign</h2>
+    <p>Ask at least three lenders for a Loan Estimate on the same day and compare the closing costs line by line. A "no-closing-cost" refinance usually charges a higher rate or adds the costs to the loan. Also check your current loan for a prepayment penalty.</p>
+    <p>This page compares principal and interest only. Property tax and home insurance do not change because you refinance.</p>
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How do I calculate the break-even point on a refinance?</h3>
+      <p>Divide the closing costs by the amount your monthly payment goes down. $6,000 of costs and $200 of monthly savings means 30 months.</p>
+      <h3>Is it worth refinancing for 1%?</h3>
+      <p>It can be, if you stay long enough to pass the break-even point. The larger your balance, the faster a 1% cut pays for itself. Enter your own numbers above to check.</p>
+      <h3>Does refinancing restart my loan?</h3>
+      <p>Yes. A new 30-year loan starts a new 30-year schedule. You can choose a shorter term or keep paying your old amount to avoid adding years.</p>
+    </div>
+  </section>
+
+  <!--related--><section class="related"><h2>Related calculators</h2><div class="tools"><a href="../mortgage-calculator/"><div class="card"><h3>Mortgage Calculator</h3><p>Your full monthly house payment with tax, insurance and PMI, total interest, and what extra payments save.</p></div></a><a href="../auto-loan-calculator/"><div class="card"><h3>Auto Loan Calculator</h3><p>Your monthly car payment with tax, fees and trade-in, and how 36 to 84 month loans compare.</p></div></a><a href="../house-affordability-calculator/"><div class="card"><h3>House Affordability Calculator</h3><p>How much house you can afford on your income under the 28/36 rule, with taxes, insurance and PMI.</p></div></a><a href="../rent-affordability-calculator/"><div class="card"><h3>Rent Affordability Calculator</h3><p>How much rent fits your income, debts and utilities, and what landlords allow with the 3x rule.</p></div></a></div></section><!--/related-->
+
+  <footer>© <span id="year"></span> DollarWorksheet · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.<!--legal--><br><a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a><!--/legal--></footer>
+</main>
+
+<script>
+
+function el(id) { return document.getElementById(id); }
+function put(id, v, n) { el(id).textContent = v; el(id + "Note").textContent = n; }
+function pmt(P, r, n) { return r > 0 ? P * r / (1 - Math.pow(1 + r, -n)) : P / n; }
+function ym(n) { var y = Math.floor(n / 12), m = n % 12; return ((y ? y + (y === 1 ? " year" : " years") : "") + (m || !y ? (y ? " " : "") + m + (m === 1 ? " month" : " months") : "")); }
+function pay(P, r, q) { var b = P, i = 0, n = 0; while (b > 0.005 && n < 1200) { var x = b * r; if (q <= x + 1e-9) return null; i += x; b = Math.max(0, b + x - q); n++; } return { n: n, i: i }; }
+function rows(a) { document.querySelector("#tbl tbody").innerHTML = a.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join(""); }
+function calc() {
+  var B = Math.max(0, num("bal")), a = Math.max(0, num("r0")) / 1200, n = Math.max(1, Math.round(num("y0") * 12)), b = Math.max(0, num("r1")) / 1200, m = Math.max(1, Math.round(num("y1") * 12));
+  var C = Math.max(0, num("cost")), roll = el("roll").value === "1", k = Math.max(1, Math.round(num("stay") * 12));
+  var L = B + (roll ? C : 0), cash = roll ? 0 : C, p = pmt(B, a, n), q = pmt(L, b, m), s = p - q;
+  function at(P, r, x, N) { var t = Math.min(k, N); return { paid: x * t, left: t >= N ? 0 : r > 0 ? P * Math.pow(1 + r, t) - x * (Math.pow(1 + r, t) - 1) / r : P - x * t }; }
+  var u = at(B, a, p, n), v = at(L, b, q, m), net = (u.paid + u.left) - (v.paid + v.left + cash);
+  put("chg", (s >= 0 ? "−" : "+") + money(Math.abs(s)), money(p) + " now, " + money(q) + " after");
+  var pays = roll ? pmt(B, b, m) : q, be = p - pays > 0.005 ? Math.ceil(C / (p - pays) - 1e-9) : null;
+  put("be", be === null ? "Never" : be === 0 ? "Right away" : ym(be), be === null ? "the payment does not go down" : "until costs are paid back");
+  put("net", (net >= 0 ? "+" : "−") + money(Math.abs(net)), (net >= 0 ? "ahead" : "behind") + " after " + ym(k));
+  var g = [];
+  if (net < 0) g.push("If you leave after " + ym(k) + ", refinancing costs you more than keeping your loan.");
+  if (m > n && s > 0) g.push("Part of the lower payment comes from adding " + ym(m - n) + " to your loan.");
+  if (s < 0 && net > 0) g.push("Your payment goes up, but you pay the loan down faster and come out ahead.");
+  el("msg").textContent = g.join(" ");
+  rows([["Monthly principal &amp; interest", money(p), money(q)], ["Total interest if kept to the end", money(p * n - B), money(q * m - L)], ["Paid off in", ym(n), ym(m)], ["Still owed after " + ym(k), money(u.left), money(v.left)]]);
+}
+document.querySelectorAll("input,select").forEach(function (i) { i.addEventListener("input", calc); i.addEventListener("change", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "983fd4e9a6734e35bb16f45f52af0f7a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

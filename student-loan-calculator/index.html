@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Loan Calculator – Payment, Payoff Date & Extra Payments</title>
+<meta name="description" content="Free student loan calculator. See your monthly payment for 10 to 25 year terms, total interest, and how much sooner extra payments clear your loans. Updated for 2026 rules.">
+<link rel="canonical" href="https://money.shopphotokit.net/student-loan-calculator/">
+<meta property="og:title" content="Student Loan Calculator">
+<meta property="og:description" content="Your payment, total interest, and how much sooner extra payments clear your loans.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the monthly payment on a $35,000 student loan?", "acceptedAnswer": {"@type": "Answer", "text": "At 6.5%, about $397 a month over 10 years or $261 over 20 years. The longer term costs about $14,938 more in interest."}}, {"@type": "Question", "name": "Can I pay off student loans early without a penalty?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Federal and private student loans have no prepayment penalty. Tell your servicer how to apply the extra money."}}, {"@type": "Question", "name": "Should I pay off student loans or save first?", "acceptedAnswer": {"@type": "Answer", "text": "Build a small emergency fund and take any employer retirement match first. After that, compare your loan rate with what your savings would earn. The higher the loan rate, the stronger the case for paying it off."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Dollar<span>Worksheet</span></a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../mortgage-calculator/">Mortgage</a><a href="../auto-loan-calculator/">Auto loan</a><a href="../#all">All calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Student Loan Calculator</h1>
+  <p class="lede">See your fixed monthly payment, what each repayment term really costs, and how much time and interest a little extra saves.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="bal">Loan balance</label><div class="money"><input id="bal" type="number" min="0" step="500" value="35000" inputmode="decimal"></div></div>
+      <div class="field"><label for="rate">Interest rate (%)</label><input class="pct" id="rate" type="number" min="0" step="0.05" value="6.5" inputmode="decimal">
+        <div class="hint">Several loans? Use the average, weighted by balance.</div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="term">Repayment term</label><select id="term"><option value="10" selected>10 years</option><option value="15">15 years</option><option value="20">20 years</option><option value="25">25 years</option></select></div>
+      <div class="field"><label for="extra">Extra each month</label><div class="money"><input id="extra" type="number" min="0" step="10" value="100" inputmode="decimal"></div></div>
+    </div>
+    <div class="results">
+      <div class="stat"><small>Required payment</small><b id="req">–</b><em id="reqNote"></em></div>
+      <div class="stat"><small>Paid off in</small><b id="when">–</b><em id="whenNote"></em></div>
+      <div class="stat"><small>Interest saved</small><b id="saved">–</b><em id="savedNote"></em></div>
+    </div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Term</th><th>Monthly payment</th><th>Total interest</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>More than one loan?</b>
+      <p>The Debt Payoff Planner spreadsheet (Excel &amp; Google Sheets, $12) handles up to 10 debts, tells you which to pay first, and tracks your balance month by month.</p></div>
+    <a class="btn" data-product="debt" href="#">Get the debt planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>What a longer term costs</h2>
+    <p>For $35,000 at 6.5%:</p>
+    <table class="cmp">
+      <tr><th>Term</th><th>Monthly payment</th><th>Total interest</th></tr>
+      <tr><td>10 years</td><td>$397</td><td>$12,690</td></tr>
+      <tr><td>15 years</td><td>$305</td><td>$19,880</td></tr>
+      <tr><td>20 years</td><td>$261</td><td>$27,628</td></tr>
+      <tr><td>25 years</td><td>$236</td><td>$35,897</td></tr>
+    </table>
+    <p>Paying $100 a month on top of the 10-year payment clears the loan in <b>7 years 5 months</b> and saves <b>$3,504</b> in interest.</p>
+
+    <h2>Federal repayment terms since July 1, 2026</h2>
+    <p>Federal borrowers with a Direct Loan first paid out on or after July 1, 2026 now choose between two plans. The Tiered Standard Plan has a fixed payment, and its length depends on your balance when you enter it:</p>
+    <table class="cmp">
+      <tr><th>Total Direct Loan balance</th><th>Term</th></tr>
+      <tr><td>Under $25,000</td><td>10 years</td></tr>
+      <tr><td>$25,000 to $49,999</td><td>15 years</td></tr>
+      <tr><td>$50,000 to $99,999</td><td>20 years</td></tr>
+      <tr><td>$100,000 or more</td><td>25 years</td></tr>
+    </table>
+    <p>The other choice, the Repayment Assistance Plan (RAP), sets the payment from your income, so this calculator does not cover it. If all your loans are older than that date, different plans apply, including the 10-year Standard Plan. Rules can change, so check your own options at <a href="https://studentaid.gov/loan-simulator/" rel="noopener">studentaid.gov</a>. Source: <a href="https://cri.studentaid.gov/content/tieredstandard" rel="noopener">Federal Student Aid</a>.</p>
+
+    <h2>How to pay extra the right way</h2>
+    <p>You can prepay federal and private student loans without a penalty. Tell your servicer in writing to put the extra toward the loan with the highest rate, and ask them not to move your next due date forward. Otherwise they may spread it over all your loans.</p>
+
+    <h2>Before you pay extra or refinance</h2>
+    <p>If you are working toward forgiveness, such as Public Service Loan Forgiveness, extra payments may only reduce the amount that would be forgiven. Refinancing federal loans with a private lender permanently gives up federal plans and protections.</p>
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>What is the monthly payment on a $35,000 student loan?</h3>
+      <p>At 6.5%, about $397 a month over 10 years or $261 over 20 years. The longer term costs about $14,938 more in interest.</p>
+      <h3>Can I pay off student loans early without a penalty?</h3>
+      <p>Yes. Federal and private student loans have no prepayment penalty. Tell your servicer how to apply the extra money.</p>
+      <h3>Should I pay off student loans or save first?</h3>
+      <p>Build a small emergency fund and take any employer retirement match first. After that, compare your loan rate with what your savings would earn. The higher the loan rate, the stronger the case for paying it off.</p>
+    </div>
+  </section>
+
+  <!--related--><section class="related"><h2>Related calculators</h2><div class="tools"><a href="../debt-payoff-calculator/"><div class="card"><h3>Debt Payoff Calculator</h3><p>Compare the snowball and avalanche methods: your debt-free date, total interest and which debt to pay first.</p></div></a><a href="../credit-card-payoff-calculator/"><div class="card"><h3>Credit Card Payoff Calculator</h3><p>How long to pay off your card, the total interest, and what paying only the minimum really costs.</p></div></a><a href="../personal-loan-calculator/"><div class="card"><h3>Personal Loan Calculator</h3><p>Monthly payment, total interest and the real APR once the origination fee is included.</p></div></a><a href="../50-30-20-budget-calculator/"><div class="card"><h3>50/30/20 Budget Calculator</h3><p>Split your take-home pay into needs, wants and savings, and compare with what you spend now.</p></div></a></div></section><!--/related-->
+
+  <footer>© <span id="year"></span> DollarWorksheet · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.<!--legal--><br><a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a><!--/legal--></footer>
+</main>
+
+<script>
+
+function el(id) { return document.getElementById(id); }
+function put(id, v, n) { el(id).textContent = v; el(id + "Note").textContent = n; }
+function pmt(P, r, n) { return r > 0 ? P * r / (1 - Math.pow(1 + r, -n)) : P / n; }
+function ym(n) { var y = Math.floor(n / 12), m = n % 12; return ((y ? y + (y === 1 ? " year" : " years") : "") + (m || !y ? (y ? " " : "") + m + (m === 1 ? " month" : " months") : "")); }
+function pay(P, r, q) { var b = P, i = 0, n = 0; while (b > 0.005 && n < 1200) { var x = b * r; if (q <= x + 1e-9) return null; i += x; b = Math.max(0, b + x - q); n++; } return { n: n, i: i }; }
+function rows(a) { document.querySelector("#tbl tbody").innerHTML = a.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join(""); }
+function calc() {
+  var P = Math.max(0, num("bal")), r = Math.max(0, num("rate")) / 1200, t = +el("term").value, x = Math.max(0, num("extra")), q = pmt(P, r, t * 12);
+  if (P <= 0) { put("req", "–", ""); put("when", "–", ""); put("saved", "–", ""); el("msg").textContent = "Enter your balance to see a result."; rows([]); return; }
+  var full = q * t * 12 - P, f = pay(P, r, q + x), n = x > 0 ? f.n : t * 12, i = x > 0 ? f.i : full;
+  put("req", money(q), "a month for " + t + " years");
+  put("when", ym(n), n < t * 12 ? ym(t * 12 - n) + " sooner" : "add extra to finish sooner");
+  put("saved", money(full - i), money(i) + " instead of " + money(full));
+  el("msg").textContent = x > 0 ? "Paying " + money(q + x) + " a month in total." : "";
+  rows([10, 15, 20, 25].map(function (y) { var p = pmt(P, r, y * 12), o = y === t ? ["<b>", "</b>"] : ["", ""]; return [y + " years", money(p), money(p * y * 12 - P)].map(function (c) { return o[0] + c + o[1]; }); }));
+}
+document.querySelectorAll("input,select").forEach(function (i) { i.addEventListener("input", calc); i.addEventListener("change", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "983fd4e9a6734e35bb16f45f52af0f7a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
