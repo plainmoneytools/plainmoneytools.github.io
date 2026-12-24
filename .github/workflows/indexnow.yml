@@ -1,0 +1,14 @@
+name: IndexNow
+on:
+  page_build:
+  workflow_dispatch:
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tell search engines about every page in the sitemap
+        run: |
+          sleep 30
+          curl -sf https://money.shopphotokit.net/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -s '{host:"money.shopphotokit.net",key:"25cb213f47c60b765daf2824077de1ac",urlList:.}' > body.json
+          curl -s -o out.txt -w 'HTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @body.json
+          cat out.txt
