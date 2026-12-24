@@ -40,3 +40,14 @@ window.money = function (n) {
   return n < 0 ? "-" + s : s;
 };
 window.num = function (id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; };
+
+// Embedded version for other websites: any calculator URL + "?embed=1" shows only the tool.
+if (/[?&]embed=1(&|$)/.test(location.search)) {
+  document.documentElement.classList.add("embed");
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("main a[href]").forEach(function (a) { a.target = "_blank"; a.rel = "noopener"; });
+    var p = document.createElement("p"), a = document.createElement("a");
+    p.className = "credit"; a.href = location.origin + location.pathname; a.target = "_blank"; a.rel = "noopener"; a.textContent = "DollarWorksheet";
+    p.append("Free calculator by ", a); document.querySelector("main").appendChild(p);
+  });
+}
