@@ -4,6 +4,7 @@ window.PRODUCT_URL = "https://payhip.com/b/Qpz8r";   // 2027 Personal Budget Pla
 window.ANALYZER_URL = "https://payhip.com/b/DzHg0";  // Rental Property Analyzer
 window.DEBT_URL = "https://payhip.com/b/hof9M";      // Debt Payoff Planner
 window.BOOKS_URL = "https://payhip.com/b/sRU7j";     // Rental Property Bookkeeper
+window.TOOLKIT_URL = "https://payhip.com/b/2PvGW";   // Rental Property Toolkit (Analyzer + Bookkeeper)
 // =======================================================================
 
 function showToolToast(message) {
@@ -20,7 +21,8 @@ document.addEventListener("DOMContentLoaded", function () {
     planner: { url: window.PRODUCT_URL, name: "The 2027 Budget Planner" },
     analyzer: { url: window.ANALYZER_URL, name: "The Rental Property Analyzer" },
     debt: { url: window.DEBT_URL, name: "The Debt Payoff Planner" },
-    books: { url: window.BOOKS_URL, name: "The Rental Property Bookkeeper" }
+    books: { url: window.BOOKS_URL, name: "The Rental Property Bookkeeper" },
+    toolkit: { url: window.TOOLKIT_URL, name: "The Rental Property Toolkit" }
   };
   document.querySelectorAll("[data-product]").forEach(function (a) {
     var p = products[a.getAttribute("data-product") || "planner"] || products.planner;
