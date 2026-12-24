@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinking Fund Calculator – How Much to Save Each Paycheck</title>
+<meta name="description" content="Free sinking fund calculator. List your irregular bills like Christmas, car insurance and vacation, and see exactly how much to set aside each paycheck.">
+<link rel="canonical" href="https://money.shopphotokit.net/sinking-fund-calculator/">
+<meta property="og:title" content="Sinking Fund Calculator">
+<meta property="og:description" content="List your irregular bills and see what to set aside each payday.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many sinking funds should I have?", "acceptedAnswer": {"@type": "Answer", "text": "Start with three to five: the irregular bills that hurt most last year. Too many small funds are hard to keep up."}}, {"@type": "Question", "name": "What happens after a bill is paid?", "acceptedAnswer": {"@type": "Answer", "text": "If it comes back every year, start again with the full cost and 12 months. The amount is usually smaller the second time because you have the whole year."}}, {"@type": "Question", "name": "How much should I put in a sinking fund each month?", "acceptedAnswer": {"@type": "Answer", "text": "Divide what is still missing by the months left. For $900 of Christmas spending in 12 months, that is $75 a month."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Dollar<span>Worksheet</span></a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../mortgage-calculator/">Mortgage</a><a href="../auto-loan-calculator/">Auto loan</a><a href="../#all">All calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Sinking Fund Calculator</h1>
+  <p class="lede">List the big bills that do not come every month, when they are due and what you have saved. Get the amount to set aside each payday so none of them is a surprise.</p>
+
+  <div class="card">
+    <style>.it{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 34px;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}.it label{font-size:12px;margin:0 0 4px;color:var(--soft)}.it input{width:100%;box-sizing:border-box;padding:10px 8px;font:inherit;font-size:16px;border:1px solid #cfd3d8;border-radius:8px;background:#fff;color:inherit}.it button{height:42px;border:0;background:none;color:var(--soft);font-size:20px;cursor:pointer}.addb{margin:14px 0 18px;border:1px dashed #cfd3d8;background:none;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;color:var(--acc);cursor:pointer}@media(max-width:640px){.it{grid-template-columns:1fr 1fr 1fr}.it .nm{grid-column:1/3}.it button{grid-column:3;grid-row:1;justify-self:end}}</style>
+    <div id="items"></div>
+    <button type="button" class="addb" id="addb">+ Add an expense</button>
+    <div class="field" style="max-width:320px"><label for="freq">How often do you get paid?</label><select id="freq"><option value="12">Once a month</option><option value="24">Twice a month</option><option value="26" selected>Every two weeks</option><option value="52">Every week</option></select></div>
+    <div class="results">
+      <div class="stat"><small>Set aside each payday</small><b id="per">–</b><em id="perNote"></em></div>
+      <div class="stat"><small>Per month</small><b id="mon">–</b><em id="monNote"></em></div>
+      <div class="stat"><small>Still to save</small><b id="left">–</b><em id="leftNote"></em></div>
+    </div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Expense</th><th>Still to save</th><th>Each payday</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <div><b>Give every sinking fund a line in your budget</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) has 30 budget categories, so you can add one for each fund and compare plan and actual every month.</p></div>
+    <a class="btn" data-product="planner" href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>What is a sinking fund?</h2>
+    <p>A sinking fund is money you save a little at a time for an expense you know is coming: car insurance twice a year, Christmas, a vacation, new tires. When the bill arrives, the cash is ready and you do not need a credit card.</p>
+
+    <h2>How to calculate it</h2>
+    <p><b>(Cost − saved so far) ÷ paydays left = amount to set aside each payday.</b></p>
+    <p><b>Example:</b> a $2,400 vacation in 9 months with $300 already saved leaves $2,100. That is $233 a month, or about $108 from each paycheck if you are paid every two weeks.</p>
+
+    <h2>Sinking fund categories and example amounts</h2>
+    <table class="cmp">
+      <tr><th>Category</th><th>Per year</th><th>Per month</th></tr>
+      <tr><td>Car insurance</td><td>$1,800</td><td>$150</td></tr>
+      <tr><td>Car repairs and tires</td><td>$1,000</td><td>$83</td></tr>
+      <tr><td>Christmas and gifts</td><td>$900</td><td>$75</td></tr>
+      <tr><td>Vacation</td><td>$2,400</td><td>$200</td></tr>
+      <tr><td>Medical and dental</td><td>$600</td><td>$50</td></tr>
+      <tr><td>Yearly subscriptions</td><td>$300</td><td>$25</td></tr>
+      <tr><td><b>Total</b></td><td><b>$7,000</b></td><td><b>$583</b></td></tr>
+    </table>
+    <p>These are examples, not averages. Look through last year's bank and card statements to find your own.</p>
+
+    <h2>Sinking fund vs emergency fund</h2>
+    <p>A sinking fund is for costs you can see coming. An emergency fund is for the ones you cannot: losing your job, a hospital visit, a broken furnace. Keep them apart, or a planned vacation will quietly use up your safety money.</p>
+
+    <h2>Where to keep the money</h2>
+    <p>One high-yield savings account is enough if you track how much belongs to each fund. Some banks let you split an account into named buckets, which does the tracking for you. If the total is more than you can manage now, start with the bills you cannot skip and that are due first.</p>
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>How many sinking funds should I have?</h3>
+      <p>Start with three to five: the irregular bills that hurt most last year. Too many small funds are hard to keep up.</p>
+      <h3>What happens after a bill is paid?</h3>
+      <p>If it comes back every year, start again with the full cost and 12 months. The amount is usually smaller the second time because you have the whole year.</p>
+      <h3>How much should I put in a sinking fund each month?</h3>
+      <p>Divide what is still missing by the months left. For $900 of Christmas spending in 12 months, that is $75 a month.</p>
+    </div>
+  </section>
+
+  <!--related--><section class="related"><h2>Related calculators</h2><div class="tools"><a href="../50-30-20-budget-calculator/"><div class="card"><h3>50/30/20 Budget Calculator</h3><p>Split your take-home pay into needs, wants and savings, and compare with what you spend now.</p></div></a><a href="../hourly-to-salary-calculator/"><div class="card"><h3>Hourly to Salary Calculator</h3><p>Convert an hourly wage to yearly, monthly and biweekly pay, or a salary back to an hourly rate.</p></div></a><a href="../savings-rate-calculator/"><div class="card"><h3>Savings Rate Calculator</h3><p>See what percentage of your income you save and how that changes your timeline to financial independence.</p></div></a><a href="../savings-calculator/"><div class="card"><h3>Savings Calculator</h3><p>See how your savings grow with monthly deposits and compound interest, and what to save each month to hit a goal.</p></div></a></div></section><!--/related-->
+
+  <footer>© <span id="year"></span> DollarWorksheet · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.<!--legal--><br><a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a><!--/legal--></footer>
+</main>
+
+<script>
+
+function el(id) { return document.getElementById(id); }
+var START = [["Christmas and gifts", 900, 12, 0], ["Car insurance", 720, 6, 120], ["Vacation", 2400, 9, 300], ["Car repairs", 800, 10, 100]];
+function addItem(v) {
+  v = v || ["", "", 6, 0];
+  var e = document.createElement("div"); e.className = "it";
+  e.innerHTML = '<div class="nm"><label>Expense</label><input type="text" aria-label="Expense name"></div><div><label>Cost ($)</label><input type="number" min="0" step="10" inputmode="decimal" aria-label="Cost"></div><div><label>Months left</label><input type="number" min="0" step="1" inputmode="numeric" aria-label="Months left"></div><div><label>Saved ($)</label><input type="number" min="0" step="10" inputmode="decimal" aria-label="Saved so far"></div><button type="button" aria-label="Remove this expense">×</button>';
+  e.querySelectorAll("input").forEach(function (x, j) { x.value = v[j]; x.style.paddingLeft = "8px"; x.addEventListener("input", calc); });
+  e.querySelector("button").addEventListener("click", function () { e.remove(); calc(); });
+  el("items").appendChild(e);
+}
+function calc() {
+  if (!window.ready) { window.ready = 1; START.forEach(addItem); el("addb").addEventListener("click", function () { addItem(); calc(); }); }
+  var f = +el("freq").value, A = [], left = 0, mon = 0;
+  document.querySelectorAll(".it").forEach(function (e, j) {
+    var x = e.querySelectorAll("input"), c = Math.max(0, parseFloat(x[1].value) || 0), m = Math.max(0, parseFloat(x[2].value) || 0), s = Math.max(0, parseFloat(x[3].value) || 0);
+    if (!c) return;
+    var r = Math.max(0, c - s), q = Math.max(m, 12 / f); A.push({ n: x[0].value || "Expense " + (j + 1), r: r, m: q, p: r / (q * f / 12) }); left += r; mon += r / q;
+  });
+  el("per").textContent = money(mon * 12 / f); el("perNote").textContent = A.length + (A.length === 1 ? " expense" : " expenses");
+  el("mon").textContent = money(mon); el("monNote").textContent = "until the first one is due";
+  el("left").textContent = money(left); el("leftNote").textContent = "in total";
+  var O = A.filter(function (a) { return a.r > 0; }).sort(function (a, b) { return a.m - b.m; }), t = "";
+  if (!A.length) t = "Add an expense and its cost to see a result.";
+  else if (!O.length) t = "Everything is fully saved.";
+  else { var first = O[0].m, rest = 0; O.forEach(function (a) { if (a.m > first) rest += a.p; });
+    t = rest > 0 ? "After " + first.toFixed(1).replace(/\.0$/, "") + (first === 1 ? " month" : " months") + ", when " + O[0].n + " is paid, the amount drops to " + money(rest) + " each payday." : "All of these are due at the same time."; }
+  el("msg").textContent = t;
+  var tb = document.querySelector("#tbl tbody"); tb.innerHTML = "";
+  A.forEach(function (a) { var r = tb.insertRow(); [a.n, money(a.r), a.r ? money(a.p) : "Done"].forEach(function (v) { r.insertCell().textContent = v; }); });
+}
+document.querySelectorAll("input,select").forEach(function (i) { i.addEventListener("input", calc); i.addEventListener("change", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "983fd4e9a6734e35bb16f45f52af0f7a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

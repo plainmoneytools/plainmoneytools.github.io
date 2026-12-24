@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent vs Buy Calculator – Is It Better to Rent or Buy a House?</title>
+<meta name="description" content="Free rent vs buy calculator. Compare the full cost of owning with renting and investing the difference, and see the year when buying starts to win.">
+<link rel="canonical" href="https://money.shopphotokit.net/rent-vs-buy-calculator/">
+<meta property="og:title" content="Is It Better to Rent or Buy?">
+<meta property="og:description" content="See who ends up with more money, the buyer or the renter, and in which year it changes.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js"></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it better to rent or buy a house?", "acceptedAnswer": {"@type": "Answer", "text": "If you will move within a few years, renting usually leaves you with more money because of the costs of buying and selling. The longer you stay and the higher local rents are, the more buying makes sense."}}, {"@type": "Question", "name": "What is the 5% rule for rent vs buy?", "acceptedAnswer": {"@type": "Answer", "text": "It is a shortcut: multiply the home price by 5% and divide by 12. If you can rent a similar home for less than that, renting may be cheaper. For $400,000 that is about $1,667 a month. With higher mortgage rates the real figure is higher, so use the full calculation above."}}, {"@type": "Question", "name": "Is renting throwing money away?", "acceptedAnswer": {"@type": "Answer", "text": "No. A homeowner also has costs that never come back: mortgage interest, property tax, insurance, upkeep and selling costs. What matters is which side has more unrecoverable cost, and what happens to the money left over."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../">Dollar<span>Worksheet</span></a>
+  <nav><a href="../50-30-20-budget-calculator/">50/30/20</a><a href="../savings-rate-calculator/">Savings rate</a><a href="../debt-payoff-calculator/">Debt payoff</a><a href="../mortgage-calculator/">Mortgage</a><a href="../auto-loan-calculator/">Auto loan</a><a href="../#all">All calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Rent vs Buy Calculator</h1>
+  <p class="lede">Buying is not always better, and rent is not always wasted. See who ends up with more money for the number of years you plan to stay.</p>
+
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="price">Home price</label><div class="money"><input id="price" type="number" min="0" step="5000" value="400000" inputmode="decimal"></div></div>
+      <div class="field"><label for="rent">Monthly rent for a similar home</label><div class="money"><input id="rent" type="number" min="0" step="50" value="2200" inputmode="decimal"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="down">Down payment (%)</label><input class="pct" id="down" type="number" min="0" step="1" value="20" inputmode="decimal"></div>
+      <div class="field"><label for="yrs">Years you plan to stay</label><input class="pct" id="yrs" type="number" min="0" step="1" value="7" inputmode="decimal"></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="rate">Mortgage rate (%)</label><input class="pct" id="rate" type="number" min="0" step="0.125" value="6.5" inputmode="decimal"></div>
+      <div class="field"><label for="term">Loan term (years)</label><input class="pct" id="term" type="number" min="0" step="5" value="30" inputmode="decimal"></div>
+    </div>
+    <details><summary>Taxes, upkeep, growth and selling costs</summary><div style="height:12px"></div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="tax">Property tax (% of value per year)</label><input class="pct" id="tax" type="number" min="0" step="0.05" value="1.1" inputmode="decimal"></div>
+      <div class="field"><label for="maint">Upkeep (% of value per year)</label><input class="pct" id="maint" type="number" min="0" step="0.25" value="1" inputmode="decimal"></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="ins">Home insurance per year</label><div class="money"><input id="ins" type="number" min="0" step="100" value="1800" inputmode="decimal"></div></div>
+      <div class="field"><label for="hoa">HOA per month</label><div class="money"><input id="hoa" type="number" min="0" step="25" value="0" inputmode="decimal"></div></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="app">Home price growth per year (%)</label><input class="pct" id="app" type="number" min="0" step="0.5" value="3" inputmode="decimal"></div>
+      <div class="field"><label for="rg">Rent growth per year (%)</label><input class="pct" id="rg" type="number" min="0" step="0.5" value="3" inputmode="decimal"></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="close">Buying costs (% of price)</label><input class="pct" id="close" type="number" min="0" step="0.5" value="3" inputmode="decimal"></div>
+      <div class="field"><label for="sell">Selling costs (% of price)</label><input class="pct" id="sell" type="number" min="0" step="0.5" value="6" inputmode="decimal"></div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr">
+      <div class="field"><label for="inv">Return if you invest instead (%)</label><input class="pct" id="inv" type="number" min="0" step="0.5" value="6" inputmode="decimal"></div>
+      <div class="field"><label for="pmi">PMI if under 20% down (% of loan)</label><input class="pct" id="pmi" type="number" min="0" step="0.05" value="0.6" inputmode="decimal"></div>
+    </div>
+    </details>
+    <div class="results">
+      <div class="stat"><small>Better choice</small><b id="best">–</b><em id="bestNote"></em></div>
+      <div class="stat"><small>Buying wins from</small><b id="bev">–</b><em id="bevNote"></em></div>
+      <div class="stat"><small>First month cost</small><b id="first">–</b><em id="firstNote"></em></div>
+    </div>
+    <p class="hint" id="msg" style="margin-top:14px"></p>
+
+    <div style="overflow-x:auto"><style>@media(max-width:640px){#tbl{font-size:13px}#tbl th{letter-spacing:0;font-size:11px}#tbl td,#tbl th{padding:8px 3px}}</style>
+    <table class="cmp" id="tbl">
+      <thead><tr><th>Year</th><th>Buyer has</th><th>Renter has</th><th>Difference</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div><b>Test both options in your budget</b>
+      <p>The 2027 Personal Budget Planner (Excel &amp; Google Sheets) lets you lay out a mortgage or a rent payment next to your other bills, month by month, before you decide.</p></div>
+    <a class="btn" data-product="planner" href="#">Get the planner</a>
+  </div>
+
+  <section class="prose">
+    <h2>How this calculator compares them</h2>
+    <p>Two people start with the same cash and have the same amount to spend on housing every month.</p>
+    <p><b>The buyer</b> pays the down payment and buying costs, then the mortgage, property tax, insurance, upkeep, HOA and any PMI. At the end the home is sold, selling costs and the loan are paid, and the rest is theirs.<br><b>The renter</b> invests the down payment and buying costs instead. In any month when renting is cheaper, the renter invests the difference. If owning becomes cheaper, the buyer does the same.</p>
+    <p><b>Example:</b> a $400,000 home with 20% down at 6.5% costs $2,873 in the first month, against $2,200 rent. After 7 years the buyer has about <b>$173,101</b> and the renter about <b>$195,757</b>. Renting comes out about $22,656 ahead.</p>
+
+    <h2>When does buying win? It depends mostly on the rent</h2>
+    <table class="cmp">
+      <tr><th>Rent for a similar home</th><th>Buying wins from</th></tr>
+      <tr><td>$1,800</td><td>Not within 30 years</td></tr>
+      <tr><td>$2,000</td><td>Not within 30 years</td></tr>
+      <tr><td>$2,200</td><td>Year 13</td></tr>
+      <tr><td>$2,500</td><td>Year 6</td></tr>
+      <tr><td>$2,800</td><td>Year 4</td></tr>
+      <tr><td>$3,200</td><td>Year 3</td></tr>
+    </table>
+    <p>For the same $400,000 home and the default assumptions. Compare with the rent for a similar home, not for a smaller apartment.</p>
+
+    <h2>What changes the answer most</h2>
+    <p><b>How long you stay.</b> Buying and selling costs together are close to 9% of the price here, and you need years to earn them back.<br><b>Rent compared with price.</b> The higher the rent for the same home, the sooner buying wins.<br><b>Home price growth.</b> One percentage point more or less moves the result a lot, and nobody can predict it. Try 1% and 5% before you trust the answer.<br><b>Discipline.</b> The renter only wins if the difference is really invested, not spent.</p>
+
+    <h2>What is left out</h2>
+    <p>The comparison leaves out income tax: no deduction for mortgage interest, no tax on investment gains, and no tax on a home sale profit. Moving costs, renters insurance and the security deposit are also left out. Insurance and HOA are assumed to rise 3% a year.</p>
+    <div class="faq">
+      <h2>FAQ</h2>
+      <h3>Is it better to rent or buy a house?</h3>
+      <p>If you will move within a few years, renting usually leaves you with more money because of the costs of buying and selling. The longer you stay and the higher local rents are, the more buying makes sense.</p>
+      <h3>What is the 5% rule for rent vs buy?</h3>
+      <p>It is a shortcut: multiply the home price by 5% and divide by 12. If you can rent a similar home for less than that, renting may be cheaper. For $400,000 that is about $1,667 a month. With higher mortgage rates the real figure is higher, so use the full calculation above.</p>
+      <h3>Is renting throwing money away?</h3>
+      <p>No. A homeowner also has costs that never come back: mortgage interest, property tax, insurance, upkeep and selling costs. What matters is which side has more unrecoverable cost, and what happens to the money left over.</p>
+    </div>
+  </section>
+
+  <!--related--><section class="related"><h2>Related calculators</h2><div class="tools"><a href="../mortgage-calculator/"><div class="card"><h3>Mortgage Calculator</h3><p>Your full monthly house payment with tax, insurance and PMI, total interest, and what extra payments save.</p></div></a><a href="../auto-loan-calculator/"><div class="card"><h3>Auto Loan Calculator</h3><p>Your monthly car payment with tax, fees and trade-in, and how 36 to 84 month loans compare.</p></div></a><a href="../house-affordability-calculator/"><div class="card"><h3>House Affordability Calculator</h3><p>How much house you can afford on your income under the 28/36 rule, with taxes, insurance and PMI.</p></div></a><a href="../rent-affordability-calculator/"><div class="card"><h3>Rent Affordability Calculator</h3><p>How much rent fits your income, debts and utilities, and what landlords allow with the 3x rule.</p></div></a></div></section><!--/related-->
+
+  <footer>© <span id="year"></span> DollarWorksheet · Free calculators for everyday money decisions. For education only, not financial advice. Calculations run in your browser; nothing you type is sent anywhere.<!--legal--><br><a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a><!--/legal--></footer>
+</main>
+
+<script>
+
+function el(id) { return document.getElementById(id); }
+function calc() {
+  var P = Math.max(0, num("price")), dn = Math.min(100, Math.max(0, num("down"))), i = Math.max(0, num("rate")) / 1200, n = Math.min(50, Math.max(1, Math.round(num("term") || 30))) * 12;
+  var Y = Math.min(40, Math.max(1, Math.round(num("yrs") || 1))), tax = num("tax"), mt = num("maint"), ins = num("ins"), hoa = num("hoa"), app = 1 + num("app") / 100, rg = 1 + num("rg") / 100;
+  var sell = num("sell") / 100, g = Math.pow(1 + num("inv") / 100, 1 / 12), pmi = num("pmi") / 1200, rent = Math.max(0, num("rent"));
+  if (!(P > 0)) { ["best", "bev", "first"].forEach(function (k) { el(k).textContent = "–"; el(k + "Note").textContent = ""; }); el("msg").textContent = "Enter a home price to see a result."; document.querySelector("#tbl tbody").innerHTML = ""; return; }
+  var L = P * (1 - dn / 100), M = L <= 0 ? 0 : i ? L * i / (1 - Math.pow(1 + i, -n)) : L / n, bal = L, R = P * dn / 100 + P * num("close") / 100, B = 0, yr = [], own1 = 0, T = Math.max(30, Y);
+  for (var m = 0; m < T * 12; m++) {
+    var y = Math.floor(m / 12), v = P * Math.pow(app, y), extra = dn < 20 && bal > 0.78 * P ? pmi * L : 0, it = bal * i, pay = bal > 1e-9 ? Math.min(M, bal + it) : 0;
+    bal = Math.max(0, bal + it - pay);
+    var own = pay + extra + v * (tax + mt) / 1200 + (ins / 12 + hoa) * Math.pow(1.03, y), rn = rent * Math.pow(rg, y);
+    if (!m) own1 = own;
+    R = R * g + Math.max(0, own - rn); B = B * g + Math.max(0, rn - own);
+    if (m % 12 === 11) yr.push({ b: P * Math.pow(app, y + 1) * (1 - sell) - bal + B, r: R });
+  }
+  var be = 0; for (var k = T; k > 0 && yr[k - 1].b >= yr[k - 1].r; k--) be = k;
+  var z = yr[Y - 1], df = z.b - z.r;
+  el("best").textContent = Math.abs(df) < 1 ? "Even" : df > 0 ? "Buy" : "Rent"; el("bestNote").textContent = money(Math.abs(df)) + " ahead after " + Y + (Y === 1 ? " year" : " years");
+  el("bev").textContent = be ? "Year " + be : "Never"; el("bevNote").textContent = be ? "if you stay that long" : "within " + T + " years";
+  el("first").textContent = money(own1); el("firstNote").textContent = "to own, or " + money(rent) + " to rent";
+  el("msg").textContent = "Buyer has: the home after selling costs and the loan. Renter has: the invested down payment plus the monthly difference." + (dn < 20 && pmi > 0 ? " PMI is included until the loan falls to 78% of the price." : "");
+  var S = [1, 3, 5, 7, 10, 15, 20, 30]; if (S.indexOf(Y) < 0) { S.push(Y); S.sort(function (a, b) { return a - b; }); }
+  document.querySelector("#tbl tbody").innerHTML = S.map(function (q) { var a = yr[q - 1], x = a.b - a.r, t = q === Y ? ["<b>", "</b>"] : ["", ""];
+    return "<tr><td>" + t[0] + q + t[1] + "</td><td>" + t[0] + money(a.b) + t[1] + "</td><td>" + t[0] + money(a.r) + t[1] + '</td><td class="' + (x >= 0 ? "pos" : "neg") + '">' + (x >= 0 ? "+" : "") + money(x) + "</td></tr>"; }).join("");
+}
+document.querySelectorAll("input,select").forEach(function (i) { i.addEventListener("input", calc); i.addEventListener("change", calc); });
+document.addEventListener("DOMContentLoaded", calc);
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "983fd4e9a6734e35bb16f45f52af0f7a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
