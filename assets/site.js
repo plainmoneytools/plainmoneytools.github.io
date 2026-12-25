@@ -4,6 +4,7 @@ window.PRODUCT_URL = "https://payhip.com/b/Qpz8r";   // 2027 Personal Budget Pla
 window.ANALYZER_URL = "https://payhip.com/b/DzHg0";  // Rental Property Analyzer
 window.DEBT_URL = "https://payhip.com/b/hof9M";      // Debt Payoff Planner
 window.BOOKS_URL = "https://payhip.com/b/sRU7j";     // Rental Property Bookkeeper
+window.GOALS_URL = "https://payhip.com/b/cIHtE";     // 2027 One-Page Goal Planner
 window.TOOLKIT_URL = "https://payhip.com/b/2PvGW";   // Rental Property Toolkit (Analyzer + Bookkeeper)
 // =======================================================================
 
@@ -22,6 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
     analyzer: { url: window.ANALYZER_URL, name: "The Rental Property Analyzer" },
     debt: { url: window.DEBT_URL, name: "The Debt Payoff Planner" },
     books: { url: window.BOOKS_URL, name: "The Rental Property Bookkeeper" },
+    goals: { url: window.GOALS_URL, name: "The 2027 Goal Planner" },
     toolkit: { url: window.TOOLKIT_URL, name: "The Rental Property Toolkit" }
   };
   document.querySelectorAll("[data-product]").forEach(function (a) {
@@ -31,15 +33,15 @@ document.addEventListener("DOMContentLoaded", function () {
     a.addEventListener("click", function (e) { e.preventDefault(); showToolToast(p.name + " is coming soon. Check back shortly!"); });
   });
   // Real screenshot of the spreadsheet under each product box
-  var shots = { planner: [1280, 682, "Monthly tab of the 2027 Personal Budget Planner"], debt: [1280, 605, "Payoff plan tab of the Debt Payoff Planner"], books: [1280, 591, "Dashboard of the Rental Property Bookkeeper"], analyzer: [1280, 918, "Analysis tab of the Rental Property Analyzer"] };
+  var shots = { goals: [1280, 823, "Both pages of the 2027 One-Page Goal Planner"], planner: [1280, 682, "Monthly tab of the 2027 Personal Budget Planner"], debt: [1280, 605, "Payoff plan tab of the Debt Payoff Planner"], books: [1280, 591, "Dashboard of the Rental Property Bookkeeper"], analyzer: [1280, 918, "Analysis tab of the Rental Property Analyzer"] };
   var base = document.querySelector('script[src$="assets/site.js"]').src.replace("site.js", "img/");
   if (!document.documentElement.classList.contains("embed")) document.querySelectorAll(".cta").forEach(function (box) {
     var b = box.querySelector("[data-product]"), k = b && b.getAttribute("data-product"), s = shots[k];
     if (!s) return;
     var a = document.createElement("a"), i = document.createElement("img"), c = document.createElement("span");
     a.className = "shot"; a.href = b.href;
-    i.loading = "lazy"; i.width = s[0]; i.height = s[1]; i.alt = s[2] + ", with example numbers"; i.src = base + k + ".webp";
-    c.textContent = "Real screenshot with example numbers";
+    i.loading = "lazy"; i.width = s[0]; i.height = s[1]; i.alt = s[2]; i.src = base + k + ".webp";
+    c.textContent = k === "goals" ? "Both pages, US Letter version" : "Real screenshot with example numbers";
     a.append(i, c); box.appendChild(a);
   });
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
