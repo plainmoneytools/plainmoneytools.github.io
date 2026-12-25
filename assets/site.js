@@ -30,6 +30,18 @@ document.addEventListener("DOMContentLoaded", function () {
     a.href = "#"; a.setAttribute("aria-disabled", "true"); a.textContent = "Coming soon";
     a.addEventListener("click", function (e) { e.preventDefault(); showToolToast(p.name + " is coming soon. Check back shortly!"); });
   });
+  // Real screenshot of the spreadsheet under each product box
+  var shots = { planner: [1280, 682, "Monthly tab of the 2027 Personal Budget Planner"], debt: [1280, 605, "Payoff plan tab of the Debt Payoff Planner"], books: [1280, 591, "Dashboard of the Rental Property Bookkeeper"], analyzer: [1280, 918, "Analysis tab of the Rental Property Analyzer"] };
+  var base = document.querySelector('script[src$="assets/site.js"]').src.replace("site.js", "img/");
+  if (!document.documentElement.classList.contains("embed")) document.querySelectorAll(".cta").forEach(function (box) {
+    var b = box.querySelector("[data-product]"), k = b && b.getAttribute("data-product"), s = shots[k];
+    if (!s) return;
+    var a = document.createElement("a"), i = document.createElement("img"), c = document.createElement("span");
+    a.className = "shot"; a.href = b.href;
+    i.loading = "lazy"; i.width = s[0]; i.height = s[1]; i.alt = s[2] + ", with example numbers"; i.src = base + k + ".webp";
+    c.textContent = "Real screenshot with example numbers";
+    a.append(i, c); box.appendChild(a);
+  });
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
 });
 
